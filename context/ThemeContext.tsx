@@ -1,5 +1,7 @@
 import React, { createContext, useEffect, useState } from 'react';
+
 import { useColorScheme } from 'react-native';
+
 import { Colors } from '../constants/Colors';
 import { Storage, StorageKeys } from '../constants/Storage';
 
@@ -14,7 +16,7 @@ type ThemeContextType = {
 
 export const ThemeContext = createContext<ThemeContextType>({
     themeMode: 'system',
-    toggleTheme: () => { },
+    toggleTheme: () => {},
     currentThemeColors: Colors.dark,
     isDark: true,
 });
@@ -29,7 +31,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const loadTheme = async () => {
         const savedMode = await Storage.getItem(StorageKeys.THEME_MODE);
-        if (savedMode && (savedMode === 'light' || savedMode === 'dark' || savedMode === 'system')) {
+        if (
+            savedMode &&
+            (savedMode === 'light' || savedMode === 'dark' || savedMode === 'system')
+        ) {
             setThemeMode(savedMode as ThemeMode);
         }
     };
@@ -42,8 +47,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         } else if (themeMode === 'dark') {
             newMode = 'light';
         } else {
-            newMode = 'dark'; // loop back to dark, or could go back to system? 
-            // Let's keep it simple: System -> Light <-> Dark. 
+            newMode = 'dark'; // loop back to dark, or could go back to system?
+            // Let's keep it simple: System -> Light <-> Dark.
             // Or just a simple toggle ignoring system once set?
             // User request usually implies simple toggle.
             // Let's implement: If System(Dark) -> Light. If System(Light) -> Dark.
@@ -61,8 +66,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         await Storage.setItem(StorageKeys.THEME_MODE, newMode);
     };
 
-    const effectiveScheme =
-        themeMode === 'system' ? systemScheme : themeMode;
+    const effectiveScheme = themeMode === 'system' ? systemScheme : themeMode;
 
     const isDark = effectiveScheme === 'dark';
     const currentThemeColors = isDark ? Colors.dark : Colors.light;

@@ -1,8 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
+
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import FTBAInputCard from '../../components/FTBAInputCard';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -25,7 +29,7 @@ export default function FTBANewScreen() {
 
     const handleSave = async () => {
         if (!feelText || !thinkText || !believeText || !actText) {
-            Alert.alert("Complete Steps", "Please fill in all the steps to shift your vibration.");
+            Alert.alert('Complete Steps', 'Please fill in all the steps to shift your vibration.');
             return;
         }
 
@@ -38,7 +42,7 @@ export default function FTBANewScreen() {
                 act: actText,
                 mood_intensity: moodIntensity,
                 is_helpful: isHelpful ? 1 : 0,
-                vibration_score: calculateVibrationScore()
+                vibration_score: calculateVibrationScore(),
             });
 
             // If low mood, maybe show a gentle alert?
@@ -46,7 +50,7 @@ export default function FTBANewScreen() {
 
             router.replace('/(tabs)/dashboard');
         } catch (e) {
-            Alert.alert("Error", "Could not save entry.");
+            Alert.alert('Error', 'Could not save entry.');
         }
     };
 
@@ -65,7 +69,10 @@ export default function FTBANewScreen() {
                     <Ionicons name="arrow-back" size={24} color={theme.text} />
                 </TouchableOpacity>
                 <Text style={styles.title}>New Shift</Text>
-                <TouchableOpacity onPress={() => router.push('/ftba/history' as any)} style={styles.historyButton}>
+                <TouchableOpacity
+                    onPress={() => router.push('/ftba/history' as any)}
+                    style={styles.historyButton}
+                >
                     <Ionicons name="time-outline" size={24} color={theme.textSecondary} />
                 </TouchableOpacity>
             </View>
@@ -127,54 +134,55 @@ export default function FTBANewScreen() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '0D',
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    historyButton: { padding: 8 },
-    content: {
-        padding: 20,
-    },
-    subtitle: {
-        color: theme.textSecondary,
-        textAlign: 'center',
-        marginBottom: 20,
-        fontWeight: '500',
-    },
-    submitButton: {
-        backgroundColor: theme.primary,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-        borderRadius: 16,
-        marginTop: 10,
-        gap: 10,
-        shadowColor: theme.primary,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 6,
-    },
-    submitText: {
-        color: theme.background,
-        fontSize: 18,
-        fontWeight: 'bold',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '0D',
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        historyButton: { padding: 8 },
+        content: {
+            padding: 20,
+        },
+        subtitle: {
+            color: theme.textSecondary,
+            textAlign: 'center',
+            marginBottom: 20,
+            fontWeight: '500',
+        },
+        submitButton: {
+            backgroundColor: theme.primary,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+            borderRadius: 16,
+            marginTop: 10,
+            gap: 10,
+            shadowColor: theme.primary,
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 8,
+            elevation: 6,
+        },
+        submitText: {
+            color: theme.background,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+    });

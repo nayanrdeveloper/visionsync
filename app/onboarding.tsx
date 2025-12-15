@@ -1,15 +1,29 @@
-import { Ionicons } from '@expo/vector-icons';
+import { useRef, useState } from 'react';
+
+import {
+    FlatList,
+    KeyboardAvoidingView,
+    Platform,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+    ViewToken,
+    useWindowDimensions,
+} from 'react-native';
+
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useRef, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View, ViewToken } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
 import Animated, {
     Extrapolation,
     interpolate,
     useAnimatedScrollHandler,
     useAnimatedStyle,
-    useSharedValue
+    useSharedValue,
 } from 'react-native-reanimated';
+
 import OnboardingItem, { SlideData } from '../components/OnboardingItem';
 import { Storage, StorageKeys } from '../constants/Storage';
 import { useTheme, useThemeMode } from '../hooks/useTheme';
@@ -18,7 +32,8 @@ const slides: SlideData[] = [
     {
         id: '1',
         title: 'Manifest Clearly',
-        description: 'Structure your dreams with Goal Setting, Vision Boards, and Guided Rituals. Your offline sanctuary for manifestation.',
+        description:
+            'Structure your dreams with Goal Setting, Vision Boards, and Guided Rituals. Your offline sanctuary for manifestation.',
         icon: 'sparkles-outline',
     },
     {
@@ -33,8 +48,8 @@ const slides: SlideData[] = [
                     'Feel: Confident & Grateful',
                     'Think: "My skills add value"',
                     'Believe: "I earn more daily"',
-                    'Act: Sent 3 proposals'
-                ]
+                    'Act: Sent 3 proposals',
+                ],
             },
             bad: {
                 title: 'Negative Alignment',
@@ -42,15 +57,16 @@ const slides: SlideData[] = [
                     'Feel: Scared & Confused',
                     'Think: "Maybe someday..."',
                     'Believe: "It won\'t work"',
-                    'Act: Scrolled social media'
-                ]
-            }
-        }
+                    'Act: Scrolled social media',
+                ],
+            },
+        },
     },
     {
         id: '3',
         title: '100% Private',
-        description: 'Your dreams are personal. All data is stored locally on your device. No internet required, no tracking.',
+        description:
+            'Your dreams are personal. All data is stored locally on your device. No internet required, no tracking.',
         icon: 'shield-checkmark-outline',
     },
     {
@@ -59,7 +75,7 @@ const slides: SlideData[] = [
         description: 'What should we call you?',
         icon: 'person-outline',
         isInput: true,
-    }
+    },
 ];
 
 export default function Onboarding() {
@@ -96,11 +112,11 @@ export default function Onboarding() {
         await Storage.setItem(StorageKeys.USER_NAME, userName);
         await Storage.setItem(StorageKeys.IS_ONBOARDED, 'true');
         router.replace('/dashboard');
-    }
+    };
 
     const skip = () => {
         finishOnboarding();
-    }
+    };
 
     const Paginator = () => {
         return (
@@ -113,14 +129,14 @@ export default function Onboarding() {
                             scrollX.value,
                             inputRange,
                             [10, 20, 10],
-                            Extrapolation.CLAMP
+                            Extrapolation.CLAMP,
                         );
 
                         const opacity = interpolate(
                             scrollX.value,
                             inputRange,
                             [0.3, 1, 0.3],
-                            Extrapolation.CLAMP
+                            Extrapolation.CLAMP,
                         );
 
                         return {
@@ -130,11 +146,13 @@ export default function Onboarding() {
                         };
                     });
 
-                    return <Animated.View key={i.toString()} style={[styles.dot, animatedDotStyle]} />;
+                    return (
+                        <Animated.View key={i.toString()} style={[styles.dot, animatedDotStyle]} />
+                    );
                 })}
             </View>
-        )
-    }
+        );
+    };
 
     return (
         <KeyboardAvoidingView
@@ -156,11 +174,7 @@ export default function Onboarding() {
                         ref={flatListRef}
                         data={slides}
                         renderItem={({ item }) => (
-                            <OnboardingItem
-                                item={item}
-                                nameValue={name}
-                                onNameChange={setName}
-                            />
+                            <OnboardingItem item={item} nameValue={name} onNameChange={setName} />
                         )}
                         keyExtractor={(item) => item.id}
                         horizontal
@@ -182,75 +196,80 @@ export default function Onboarding() {
                             {currentIndex === slides.length - 1 ? 'Get Started' : 'Next'}
                         </Text>
                         {currentIndex !== slides.length - 1 && (
-                            <Ionicons name="arrow-forward" size={20} color={theme.background} style={{ marginLeft: 10 }} />
+                            <Ionicons
+                                name="arrow-forward"
+                                size={20}
+                                color={theme.background}
+                                style={{ marginLeft: 10 }}
+                            />
                         )}
                     </TouchableOpacity>
                 </View>
-
             </View>
         </KeyboardAvoidingView>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    header: {
-        position: 'absolute',
-        top: 60,
-        right: 30,
-        zIndex: 10,
-    },
-    skipButton: {
-        padding: 10,
-    },
-    skipText: {
-        color: theme.textSecondary,
-        fontSize: 16,
-    },
-    listContainer: {
-        flex: 3,
-    },
-    footer: {
-        flex: 1,
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingHorizontal: 20,
-        paddingBottom: 50,
-        width: '100%',
-    },
-    paginatorContainer: {
-        flexDirection: 'row',
-        height: 64,
-    },
-    dot: {
-        height: 10,
-        borderRadius: 5,
-        backgroundColor: theme.primary, // Note: Overridden by animated style, but good fallback
-        marginHorizontal: 8,
-    },
-    button: {
-        flexDirection: 'row',
-        backgroundColor: theme.primary,
-        paddingVertical: 16,
-        paddingHorizontal: 32,
-        borderRadius: 30,
-        alignItems: 'center',
-        justifyContent: 'center',
-        shadowColor: theme.primary,
-        shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.3,
-        shadowRadius: 10,
-        elevation: 5,
-        width: '80%',
-    },
-    buttonText: {
-        color: theme.background,
-        fontSize: 18,
-        fontWeight: 'bold',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+        header: {
+            position: 'absolute',
+            top: 60,
+            right: 30,
+            zIndex: 10,
+        },
+        skipButton: {
+            padding: 10,
+        },
+        skipText: {
+            color: theme.textSecondary,
+            fontSize: 16,
+        },
+        listContainer: {
+            flex: 3,
+        },
+        footer: {
+            flex: 1,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingHorizontal: 20,
+            paddingBottom: 50,
+            width: '100%',
+        },
+        paginatorContainer: {
+            flexDirection: 'row',
+            height: 64,
+        },
+        dot: {
+            height: 10,
+            borderRadius: 5,
+            backgroundColor: theme.primary, // Note: Overridden by animated style, but good fallback
+            marginHorizontal: 8,
+        },
+        button: {
+            flexDirection: 'row',
+            backgroundColor: theme.primary,
+            paddingVertical: 16,
+            paddingHorizontal: 32,
+            borderRadius: 30,
+            alignItems: 'center',
+            justifyContent: 'center',
+            shadowColor: theme.primary,
+            shadowOffset: { width: 0, height: 5 },
+            shadowOpacity: 0.3,
+            shadowRadius: 10,
+            elevation: 5,
+            width: '80%',
+        },
+        buttonText: {
+            color: theme.background,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+    });

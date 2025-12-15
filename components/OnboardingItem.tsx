@@ -1,6 +1,8 @@
+import { StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
+
 import { Colors } from '../constants/Colors';
 
 export type SlideData = {
@@ -40,13 +42,19 @@ export default function OnboardingItem({ item, nameValue, onNameChange }: Onboar
                 <Animated.Text entering={FadeInDown.delay(300).duration(500)} style={styles.title}>
                     {item.title}
                 </Animated.Text>
-                <Animated.Text entering={FadeInDown.delay(500).duration(500)} style={styles.description}>
+                <Animated.Text
+                    entering={FadeInDown.delay(500).duration(500)}
+                    style={styles.description}
+                >
                     {item.description}
                 </Animated.Text>
             </View>
 
             {item.isInput && onNameChange && (
-                <Animated.View entering={FadeInDown.delay(600).duration(500)} style={styles.inputContainer}>
+                <Animated.View
+                    entering={FadeInDown.delay(600).duration(500)}
+                    style={styles.inputContainer}
+                >
                     <TextInput
                         style={styles.input}
                         placeholder="Your Name"
@@ -60,17 +68,24 @@ export default function OnboardingItem({ item, nameValue, onNameChange }: Onboar
             )}
 
             {item.example && (
-                <Animated.View entering={FadeInDown.delay(700).duration(500)} style={styles.exampleContainer}>
+                <Animated.View
+                    entering={FadeInDown.delay(700).duration(500)}
+                    style={styles.exampleContainer}
+                >
                     <View style={[styles.exampleBox, styles.goodBox]}>
                         <Text style={styles.exampleTitle}>Do this: {item.example.good.title}</Text>
                         {item.example.good.items.map((line, index) => (
-                            <Text key={index} style={styles.exampleText}>• {line}</Text>
+                            <Text key={index} style={styles.exampleText}>
+                                • {line}
+                            </Text>
                         ))}
                     </View>
                     <View style={[styles.exampleBox, styles.badBox]}>
                         <Text style={styles.exampleTitle}>Not this: {item.example.bad.title}</Text>
                         {item.example.bad.items.map((line, index) => (
-                            <Text key={index} style={styles.exampleText}>• {line}</Text>
+                            <Text key={index} style={styles.exampleText}>
+                                • {line}
+                            </Text>
                         ))}
                     </View>
                 </Animated.View>
@@ -165,5 +180,5 @@ const styles = StyleSheet.create({
     exampleText: {
         fontSize: 12,
         color: Colors.dark.textSecondary,
-    }
+    },
 });

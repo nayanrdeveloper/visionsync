@@ -1,5 +1,7 @@
 import { useState } from 'react';
+
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
 import { useTheme } from '../hooks/useTheme';
 
 export default function VibrationCard() {
@@ -31,82 +33,89 @@ export default function VibrationCard() {
                             style={[
                                 styles.numberBox,
                                 isSelected && styles.selectedBox,
-                                { borderColor: isSelected ? theme.primary : theme.textSecondary + '33' }
+                                {
+                                    borderColor: isSelected
+                                        ? theme.primary
+                                        : theme.textSecondary + '33',
+                                },
                             ]}
                             onPress={() => handlePress(num)}
                         >
-                            <Text style={[styles.numberText, isSelected && styles.selectedText]}>{num}</Text>
+                            <Text style={[styles.numberText, isSelected && styles.selectedText]}>
+                                {num}
+                            </Text>
                         </TouchableOpacity>
-                    )
+                    );
                 })}
             </View>
         </View>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        backgroundColor: theme.surface,
-        borderRadius: 16,
-        padding: 20,
-        marginHorizontal: 20,
-        marginVertical: 10,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '0D',
-    },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 5,
-    },
-    title: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    subtitle: {
-        color: theme.textSecondary,
-        fontSize: 14,
-        marginBottom: 15,
-    },
-    scoreBadge: {
-        backgroundColor: theme.primary + '1A',
-        paddingHorizontal: 12,
-        paddingVertical: 4,
-        borderRadius: 12,
-        borderWidth: 1,
-        borderColor: theme.primary,
-    },
-    scoreText: {
-        color: theme.primary,
-        fontWeight: 'bold',
-    },
-    scaleContainer: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        gap: 8,
-    },
-    numberBox: {
-        width: 30,
-        height: 30,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderRadius: 8,
-        borderWidth: 1,
-        backgroundColor: theme.background, // or transparent
-    },
-    selectedBox: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    numberText: {
-        color: theme.textSecondary,
-        fontSize: 12,
-    },
-    selectedText: {
-        color: theme.background,
-        fontWeight: 'bold',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            backgroundColor: theme.surface,
+            borderRadius: 16,
+            padding: 20,
+            marginHorizontal: 20,
+            marginVertical: 10,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '0D',
+        },
+        header: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: 5,
+        },
+        title: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        subtitle: {
+            color: theme.textSecondary,
+            fontSize: 14,
+            marginBottom: 15,
+        },
+        scoreBadge: {
+            backgroundColor: theme.primary + '1A',
+            paddingHorizontal: 12,
+            paddingVertical: 4,
+            borderRadius: 12,
+            borderWidth: 1,
+            borderColor: theme.primary,
+        },
+        scoreText: {
+            color: theme.primary,
+            fontWeight: 'bold',
+        },
+        scaleContainer: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: 8,
+        },
+        numberBox: {
+            width: 30,
+            height: 30,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: 8,
+            borderWidth: 1,
+            backgroundColor: theme.background, // or transparent
+        },
+        selectedBox: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        numberText: {
+            color: theme.textSecondary,
+            fontSize: 12,
+        },
+        selectedText: {
+            color: theme.background,
+            fontWeight: 'bold',
+        },
+    });

@@ -1,8 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+
 import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import GoalCard from '../../components/GoalCard';
 import GoalTutorialModal from '../../components/GoalTutorialModal';
 import { useTheme } from '../../hooks/useTheme';
@@ -31,11 +35,17 @@ export default function GoalsList() {
         setGoals(data);
     };
 
-    const handleStatusChange = async (id: number, newStatus: 'active' | 'manifested' | 'archived') => {
+    const handleStatusChange = async (
+        id: number,
+        newStatus: 'active' | 'manifested' | 'archived',
+    ) => {
         await Database.updateGoalStatus(id, newStatus);
         loadGoals(); // Refresh
         if (newStatus === 'manifested') {
-            Alert.alert("Congratulations! 🎉", "You've manifested this goal. It has been moved to your Manifested list.");
+            Alert.alert(
+                'Congratulations! 🎉',
+                "You've manifested this goal. It has been moved to your Manifested list.",
+            );
         }
     };
 
@@ -57,18 +67,21 @@ export default function GoalsList() {
                     style={[styles.tab, activeTab === 'active' && styles.activeTab]}
                     onPress={() => setActiveTab('active')}
                 >
-                    <Text style={[styles.tabText, activeTab === 'active' && styles.activeTabText]}>Active</Text>
+                    <Text style={[styles.tabText, activeTab === 'active' && styles.activeTabText]}>
+                        Active
+                    </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                     style={[styles.tab, activeTab === 'manifested' && styles.activeTab]}
                     onPress={() => setActiveTab('manifested')}
                 >
-                    <Text style={[styles.tabText, activeTab === 'manifested' && styles.activeTabText]}>Manifested</Text>
+                    <Text
+                        style={[styles.tabText, activeTab === 'manifested' && styles.activeTabText]}
+                    >
+                        Manifested
+                    </Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                    style={[styles.tab]}
-                    onPress={loadGoals}
-                >
+                <TouchableOpacity style={[styles.tab]} onPress={loadGoals}>
                     <Ionicons name="refresh" size={16} color={theme.textSecondary} />
                 </TouchableOpacity>
             </View>
@@ -79,7 +92,9 @@ export default function GoalsList() {
                 renderItem={({ item }) => (
                     <GoalCard
                         {...item}
-                        onPress={() => router.push({ pathname: '/goals/[id]', params: { id: item.id } } as any)}
+                        onPress={() =>
+                            router.push({ pathname: '/goals/[id]', params: { id: item.id } } as any)
+                        }
                         onStatusChange={(status) => handleStatusChange(item.id, status)}
                     />
                 )}
@@ -101,77 +116,78 @@ export default function GoalsList() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '0D',
-    },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    helpButton: { padding: 8 },
-    tabs: {
-        flexDirection: 'row',
-        paddingHorizontal: 20,
-        paddingVertical: 16,
-        alignItems: 'center',
-    },
-    tab: {
-        marginRight: 20,
-        paddingBottom: 8,
-    },
-    activeTab: {
-        borderBottomWidth: 2,
-        borderBottomColor: theme.primary,
-    },
-    tabText: {
-        color: theme.textSecondary,
-        fontSize: 16,
-        fontWeight: '500',
-    },
-    activeTabText: {
-        color: theme.text,
-        fontWeight: 'bold',
-    },
-    listContent: {
-        padding: 20,
-        paddingBottom: 100,
-    },
-    emptyContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 50,
-    },
-    emptyText: {
-        color: theme.textSecondary,
-        marginTop: 16,
-        fontSize: 16,
-    },
-    fab: {
-        position: 'absolute',
-        bottom: 30,
-        right: 30,
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        backgroundColor: theme.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: theme.primary,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 10,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '0D',
+        },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        helpButton: { padding: 8 },
+        tabs: {
+            flexDirection: 'row',
+            paddingHorizontal: 20,
+            paddingVertical: 16,
+            alignItems: 'center',
+        },
+        tab: {
+            marginRight: 20,
+            paddingBottom: 8,
+        },
+        activeTab: {
+            borderBottomWidth: 2,
+            borderBottomColor: theme.primary,
+        },
+        tabText: {
+            color: theme.textSecondary,
+            fontSize: 16,
+            fontWeight: '500',
+        },
+        activeTabText: {
+            color: theme.text,
+            fontWeight: 'bold',
+        },
+        listContent: {
+            padding: 20,
+            paddingBottom: 100,
+        },
+        emptyContainer: {
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginTop: 50,
+        },
+        emptyText: {
+            color: theme.textSecondary,
+            marginTop: 16,
+            fontSize: 16,
+        },
+        fab: {
+            position: 'absolute',
+            bottom: 30,
+            right: 30,
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            backgroundColor: theme.primary,
+            justifyContent: 'center',
+            alignItems: 'center',
+            shadowColor: theme.primary,
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 8,
+            elevation: 10,
+        },
+    });

@@ -1,0 +1,7 @@
+.expo/
+dist/
+node_modules/
+web-build/
+.gitignore
+package-lock.json
+assets/

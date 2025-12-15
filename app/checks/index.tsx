@@ -1,12 +1,17 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+
 import { Alert, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import CheckTutorialModal from '@/components/CheckTutorialModal';
+
 import MagicCheckCard from '../../components/MagicCheckCard';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
-import CheckTutorialModal from '@/components/CheckTutorialModal';
 
 export default function MagicCheckListScreen() {
     const router = useRouter();
@@ -29,14 +34,16 @@ export default function MagicCheckListScreen() {
     };
 
     const deleteCheck = (id: number) => {
-        Alert.alert("Delete", "Void this check?", [
-            { text: "Cancel", style: "cancel" },
+        Alert.alert('Delete', 'Void this check?', [
+            { text: 'Cancel', style: 'cancel' },
             {
-                text: "Delete", style: "destructive", onPress: async () => {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: async () => {
                     await Database.deleteMagicCheck(id);
                     loadChecks();
-                }
-            }
+                },
+            },
         ]);
     };
 
@@ -49,7 +56,10 @@ export default function MagicCheckListScreen() {
                     <Ionicons name="arrow-back" size={24} color={theme.text} />
                 </TouchableOpacity>
                 <Text style={styles.title}>Bank of the Universe</Text>
-                <TouchableOpacity onPress={() => setTutorialVisible(true)} style={styles.backButton}>
+                <TouchableOpacity
+                    onPress={() => setTutorialVisible(true)}
+                    style={styles.backButton}
+                >
                     <Ionicons name="information-circle-outline" size={24} color={theme.success} />
                 </TouchableOpacity>
             </View>
@@ -62,7 +72,10 @@ export default function MagicCheckListScreen() {
                         <Text style={styles.emptyDesc}>
                             Write yourself a check from the infinite abundance of the universe.
                         </Text>
-                        <TouchableOpacity style={styles.startButton} onPress={() => router.push('/checks/create' as any)}>
+                        <TouchableOpacity
+                            style={styles.startButton}
+                            onPress={() => router.push('/checks/create' as any)}
+                        >
                             <Text style={styles.startButtonText}>Write New Check</Text>
                         </TouchableOpacity>
                     </View>
@@ -79,87 +92,94 @@ export default function MagicCheckListScreen() {
                                 />
                             </TouchableOpacity>
                         )}
-                        keyExtractor={item => item.id.toString()}
+                        keyExtractor={(item) => item.id.toString()}
                         contentContainerStyle={{ paddingBottom: 100 }}
                     />
                 )}
             </View>
 
             {checks.length > 0 && (
-                <TouchableOpacity style={styles.fab} onPress={() => router.push('/checks/create' as any)}>
+                <TouchableOpacity
+                    style={styles.fab}
+                    onPress={() => router.push('/checks/create' as any)}
+                >
                     <Ionicons name="add" size={32} color={theme.background} />
                 </TouchableOpacity>
             )}
 
-            <CheckTutorialModal visible={tutorialVisible} onClose={() => setTutorialVisible(false)} />
+            <CheckTutorialModal
+                visible={tutorialVisible}
+                onClose={() => setTutorialVisible(false)}
+            />
         </SafeAreaView>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '1A',
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    content: {
-        flex: 1,
-        padding: 20,
-    },
-    emptyContainer: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: -50,
-    },
-    emptyTitle: {
-        color: theme.text,
-        fontSize: 22,
-        fontWeight: 'bold',
-        marginTop: 20,
-    },
-    emptyDesc: {
-        color: theme.textSecondary,
-        textAlign: 'center',
-        marginTop: 10,
-        maxWidth: 250,
-    },
-    startButton: {
-        backgroundColor: theme.success,
-        paddingHorizontal: 30,
-        paddingVertical: 15,
-        borderRadius: 30,
-        marginTop: 30,
-    },
-    startButtonText: {
-        color: theme.background,
-        fontWeight: 'bold',
-        fontSize: 16,
-    },
-    fab: {
-        position: 'absolute',
-        bottom: 30,
-        right: 30,
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        backgroundColor: theme.success,
-        justifyContent: 'center',
-        alignItems: 'center',
-        elevation: 10,
-    },
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '1A',
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        content: {
+            flex: 1,
+            padding: 20,
+        },
+        emptyContainer: {
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginTop: -50,
+        },
+        emptyTitle: {
+            color: theme.text,
+            fontSize: 22,
+            fontWeight: 'bold',
+            marginTop: 20,
+        },
+        emptyDesc: {
+            color: theme.textSecondary,
+            textAlign: 'center',
+            marginTop: 10,
+            maxWidth: 250,
+        },
+        startButton: {
+            backgroundColor: theme.success,
+            paddingHorizontal: 30,
+            paddingVertical: 15,
+            borderRadius: 30,
+            marginTop: 30,
+        },
+        startButtonText: {
+            color: theme.background,
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+        fab: {
+            position: 'absolute',
+            bottom: 30,
+            right: 30,
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            backgroundColor: theme.success,
+            justifyContent: 'center',
+            alignItems: 'center',
+            elevation: 10,
+        },
+    });

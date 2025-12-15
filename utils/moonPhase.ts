@@ -22,7 +22,7 @@ export const getMoonPhase = (date: Date = new Date()) => {
     // 0.98 - 1.0: New Moon
 
     // Simplified mapping indices (0-7)
-    // We can multiply by 8 and round? 
+    // We can multiply by 8 and round?
     // Let's use ranges for better labeling.
 
     let phase = '';
@@ -64,7 +64,7 @@ export const getMoonPhase = (date: Date = new Date()) => {
         phase = 'Last Quarter';
         icon = '🌗';
         ritual = 'Evaluate';
-        description = 'Reflect on the month. What worked? What didn\'t?';
+        description = "Reflect on the month. What worked? What didn't?";
     } else {
         phase = 'Waning Crescent';
         icon = '🌘';

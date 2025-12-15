@@ -1,8 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { useLocalSearchParams, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import FTBAInputCard from '../../components/FTBAInputCard';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -46,37 +50,32 @@ export default function FTBADetail() {
                 feel_text: feel,
                 think,
                 believe,
-                act
+                act,
             });
-            Alert.alert("Updated!", "Your entry has been updated.", [
-                { text: "OK", onPress: () => router.back() }
+            Alert.alert('Updated!', 'Your entry has been updated.', [
+                { text: 'OK', onPress: () => router.back() },
             ]);
         } catch (e) {
-            Alert.alert("Error", "Could not update entry.");
+            Alert.alert('Error', 'Could not update entry.');
         }
     };
 
     const handleDelete = async () => {
-        Alert.alert(
-            "Delete Entry?",
-            "Are you sure you want to remove this memory?",
-            [
-                { text: "Cancel", style: "cancel" },
-                {
-                    text: "Delete",
-                    style: "destructive",
-                    onPress: async () => {
-                        await Database.deleteEntry(Number(id));
-                        router.back();
-                    }
-                }
-            ]
-        );
+        Alert.alert('Delete Entry?', 'Are you sure you want to remove this memory?', [
+            { text: 'Cancel', style: 'cancel' },
+            {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: async () => {
+                    await Database.deleteEntry(Number(id));
+                    router.back();
+                },
+            },
+        ]);
     };
 
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
-
             <View style={styles.header}>
                 <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
                     <Ionicons name="arrow-back" size={24} color={theme.text} />
@@ -88,7 +87,6 @@ export default function FTBADetail() {
             </View>
 
             <ScrollView contentContainerStyle={styles.content}>
-
                 <FTBAInputCard
                     type="feel"
                     value={feel}
@@ -133,44 +131,45 @@ export default function FTBADetail() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '0D',
-    },
-    backButton: {
-        padding: 8,
-    },
-    title: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    deleteButton: {
-        padding: 8,
-    },
-    content: {
-        padding: 20,
-    },
-    saveButton: {
-        backgroundColor: theme.primary,
-        padding: 16,
-        borderRadius: 12,
-        alignItems: 'center',
-        marginTop: 10,
-    },
-    saveText: {
-        color: theme.background,
-        fontSize: 18,
-        fontWeight: 'bold',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '0D',
+        },
+        backButton: {
+            padding: 8,
+        },
+        title: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        deleteButton: {
+            padding: 8,
+        },
+        content: {
+            padding: 20,
+        },
+        saveButton: {
+            backgroundColor: theme.primary,
+            padding: 16,
+            borderRadius: 12,
+            alignItems: 'center',
+            marginTop: 10,
+        },
+        saveText: {
+            color: theme.background,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+    });

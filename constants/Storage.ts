@@ -30,5 +30,5 @@ export const Storage = {
         } catch (e) {
             console.error('Failed to remove item', e);
         }
-    }
+    },
 };

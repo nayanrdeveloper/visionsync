@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+
 import { useTheme } from '../hooks/useTheme';
 
 type HeatmapProps = {
@@ -18,7 +19,7 @@ export default function Heatmap({ data }: HeatmapProps) {
 
     const toLocalISOString = (date: Date) => {
         const offset = date.getTimezoneOffset() * 60000;
-        const localISOTime = (new Date(date.getTime() - offset)).toISOString().slice(0, 10);
+        const localISOTime = new Date(date.getTime() - offset).toISOString().slice(0, 10);
         return localISOTime;
     };
 
@@ -52,10 +53,10 @@ export default function Heatmap({ data }: HeatmapProps) {
                             style={[
                                 styles.cell,
                                 intensity > 0 && { backgroundColor: theme.primary },
-                                isToday && { borderColor: theme.text, borderWidth: 1 }
+                                isToday && { borderColor: theme.text, borderWidth: 1 },
                             ]}
                         />
-                    )
+                    );
                 })}
             </View>
             <View style={styles.legendContainer}>
@@ -68,51 +69,52 @@ export default function Heatmap({ data }: HeatmapProps) {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        marginBottom: 20,
-        backgroundColor: theme.surface,
-        padding: 16,
-        borderRadius: 16,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '0D',
-    },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: 12,
-        alignItems: 'center',
-    },
-    title: {
-        color: theme.text,
-        fontWeight: 'bold',
-        fontSize: 16,
-    },
-    subtitle: {
-        color: theme.primary,
-        fontWeight: 'bold',
-    },
-    grid: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: 6,
-        justifyContent: 'center',
-    },
-    cell: {
-        width: 20,
-        height: 20,
-        borderRadius: 4,
-        backgroundColor: theme.textSecondary + '1A', // transparent gray
-    },
-    legendContainer: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        marginTop: 12,
-        gap: 8,
-    },
-    legend: {
-        color: theme.textSecondary,
-        fontSize: 10,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            marginBottom: 20,
+            backgroundColor: theme.surface,
+            padding: 16,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '0D',
+        },
+        header: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginBottom: 12,
+            alignItems: 'center',
+        },
+        title: {
+            color: theme.text,
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+        subtitle: {
+            color: theme.primary,
+            fontWeight: 'bold',
+        },
+        grid: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 6,
+            justifyContent: 'center',
+        },
+        cell: {
+            width: 20,
+            height: 20,
+            borderRadius: 4,
+            backgroundColor: theme.textSecondary + '1A', // transparent gray
+        },
+        legendContainer: {
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            marginTop: 12,
+            gap: 8,
+        },
+        legend: {
+            color: theme.textSecondary,
+            fontSize: 10,
+        },
+    });

@@ -1,29 +1,31 @@
-import { Stack } from "expo-router";
+import { useEffect } from 'react';
+
+import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from "react";
-import { ThemeProvider } from "../context/ThemeContext";
-import { useThemeMode } from "../hooks/useTheme";
-import { Database } from "../services/Database";
+
+import { ThemeProvider } from '../context/ThemeContext';
+import { useThemeMode } from '../hooks/useTheme';
+import { Database } from '../services/Database';
 
 function RootLayoutNav() {
-  const themeMode = useThemeMode();
+    const themeMode = useThemeMode();
 
-  useEffect(() => {
-    Database.init().catch(e => console.error("DB Init Failed", e));
-  }, []);
+    useEffect(() => {
+        Database.init().catch((e) => console.error('DB Init Failed', e));
+    }, []);
 
-  return (
-    <>
-      <StatusBar style={themeMode === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
-  );
+    return (
+        <>
+            <StatusBar style={themeMode === 'dark' ? 'light' : 'dark'} />
+            <Stack screenOptions={{ headerShown: false }} />
+        </>
+    );
 }
 
 export default function RootLayout() {
-  return (
-    <ThemeProvider>
-      <RootLayoutNav />
-    </ThemeProvider>
-  );
+    return (
+        <ThemeProvider>
+            <RootLayoutNav />
+        </ThemeProvider>
+    );
 }

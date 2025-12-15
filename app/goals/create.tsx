@@ -1,9 +1,22 @@
-import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+
+import {
+    Alert,
+    Image,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
 import * as ImagePicker from 'expo-image-picker';
 import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import GoalTutorialModal from '../../components/GoalTutorialModal';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -47,7 +60,7 @@ export default function CreateGoal() {
 
     const handleSave = async () => {
         if (!title.trim()) {
-            Alert.alert("Missing Title", "Please enter your goal.");
+            Alert.alert('Missing Title', 'Please enter your goal.');
             return;
         }
 
@@ -60,14 +73,14 @@ export default function CreateGoal() {
                 category,
                 confidence,
                 tags,
-                image_uri: imageUri
+                image_uri: imageUri,
             });
-            Alert.alert("Goal Set! 🚀", "Time to manifest.", [
-                { text: "OK", onPress: () => router.back() }
+            Alert.alert('Goal Set! 🚀', 'Time to manifest.', [
+                { text: 'OK', onPress: () => router.back() },
             ]);
         } catch (e) {
             console.error(e);
-            Alert.alert("Error", "Could not save goal.");
+            Alert.alert('Error', 'Could not save goal.');
         }
     };
 
@@ -86,7 +99,6 @@ export default function CreateGoal() {
             </View>
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-
                 {/* Title */}
                 <View style={styles.labelRow}>
                     <Text style={styles.label}>Goal Statement</Text>
@@ -151,7 +163,14 @@ export default function CreateGoal() {
                             style={[styles.categoryChip, category === cat && styles.activeCategory]}
                             onPress={() => setCategory(cat)}
                         >
-                            <Text style={[styles.categoryText, category === cat && styles.activeCategoryText]}>{cat}</Text>
+                            <Text
+                                style={[
+                                    styles.categoryText,
+                                    category === cat && styles.activeCategoryText,
+                                ]}
+                            >
+                                {cat}
+                            </Text>
                         </TouchableOpacity>
                     ))}
                 </View>
@@ -160,13 +179,24 @@ export default function CreateGoal() {
                 <Text style={styles.label}>Confidence Level: {confidence}%</Text>
                 <View style={styles.sliderContainer}>
                     <View style={styles.sliderTrack}>
-                        <View style={[styles.sliderFill, { width: `${confidence}%`, backgroundColor: theme.primary }]} />
+                        <View
+                            style={[
+                                styles.sliderFill,
+                                { width: `${confidence}%`, backgroundColor: theme.primary },
+                            ]}
+                        />
                     </View>
                     <View style={styles.sliderButtons}>
-                        <TouchableOpacity onPress={() => setConfidence(Math.max(0, confidence - 10))} style={styles.sliderBtn}>
+                        <TouchableOpacity
+                            onPress={() => setConfidence(Math.max(0, confidence - 10))}
+                            style={styles.sliderBtn}
+                        >
                             <Ionicons name="remove" size={20} color={theme.text} />
                         </TouchableOpacity>
-                        <TouchableOpacity onPress={() => setConfidence(Math.min(100, confidence + 10))} style={styles.sliderBtn}>
+                        <TouchableOpacity
+                            onPress={() => setConfidence(Math.min(100, confidence + 10))}
+                            style={styles.sliderBtn}
+                        >
                             <Ionicons name="add" size={20} color={theme.text} />
                         </TouchableOpacity>
                     </View>
@@ -187,7 +217,11 @@ export default function CreateGoal() {
                 <TouchableOpacity style={styles.imagePlaceholder} onPress={pickImage}>
                     {imageUri ? (
                         <View style={{ width: '100%', height: '100%' }}>
-                            <Image source={{ uri: imageUri }} style={styles.previewImage} resizeMode="cover" />
+                            <Image
+                                source={{ uri: imageUri }}
+                                style={styles.previewImage}
+                                resizeMode="cover"
+                            />
                             <View style={styles.changeImageOverlay}>
                                 <Ionicons name="camera-reverse" size={24} color="#FFF" />
                             </View>
@@ -195,7 +229,9 @@ export default function CreateGoal() {
                     ) : (
                         <>
                             <Ionicons name="image-outline" size={30} color={theme.textSecondary} />
-                            <Text style={{ color: theme.textSecondary, marginTop: 5 }}>Add Image</Text>
+                            <Text style={{ color: theme.textSecondary, marginTop: 5 }}>
+                                Add Image
+                            </Text>
                         </>
                     )}
                 </TouchableOpacity>
@@ -212,129 +248,130 @@ export default function CreateGoal() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    saveButtonHeader: {
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        backgroundColor: theme.primary,
-        borderRadius: 20,
-    },
-    saveTextHeader: {
-        color: theme.background,
-        fontWeight: 'bold',
-    },
-    content: {
-        padding: 20,
-    },
-    labelRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginTop: 16,
-        marginBottom: 8,
-    },
-    label: {
-        color: theme.textSecondary,
-        fontWeight: 'bold',
-        marginBottom: 8,
-        marginTop: 16,
-    },
-    input: {
-        backgroundColor: theme.surface,
-        borderRadius: 12,
-        padding: 16,
-        color: theme.text,
-        fontSize: 16,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '0D',
-    },
-    textArea: {
-        minHeight: 100,
-    },
-    categoryRow: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: 10,
-    },
-    categoryChip: {
-        paddingVertical: 8,
-        paddingHorizontal: 16,
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: theme.textSecondary,
-    },
-    activeCategory: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    categoryText: {
-        color: theme.textSecondary,
-    },
-    activeCategoryText: {
-        color: theme.background,
-        fontWeight: 'bold',
-    },
-    sliderContainer: {
-        marginTop: 10,
-    },
-    sliderTrack: {
-        height: 10,
-        backgroundColor: theme.surface,
-        borderRadius: 5,
-        overflow: 'hidden',
-        marginBottom: 10,
-    },
-    sliderFill: {
-        height: '100%',
-    },
-    sliderButtons: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-    },
-    sliderBtn: {
-        backgroundColor: theme.surface,
-        padding: 10,
-        borderRadius: 20,
-    },
-    imagePlaceholder: {
-        height: 150,
-        backgroundColor: theme.surface,
-        borderRadius: 12,
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-        borderStyle: 'dashed',
-        overflow: 'hidden',
-    },
-    previewImage: {
-        width: '100%',
-        height: '100%',
-        borderRadius: 12,
-    },
-    changeImageOverlay: {
-        position: 'absolute',
-        bottom: 10,
-        right: 10,
-        backgroundColor: 'rgba(0,0,0,0.6)',
-        padding: 8,
-        borderRadius: 20,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        saveButtonHeader: {
+            paddingHorizontal: 12,
+            paddingVertical: 6,
+            backgroundColor: theme.primary,
+            borderRadius: 20,
+        },
+        saveTextHeader: {
+            color: theme.background,
+            fontWeight: 'bold',
+        },
+        content: {
+            padding: 20,
+        },
+        labelRow: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginTop: 16,
+            marginBottom: 8,
+        },
+        label: {
+            color: theme.textSecondary,
+            fontWeight: 'bold',
+            marginBottom: 8,
+            marginTop: 16,
+        },
+        input: {
+            backgroundColor: theme.surface,
+            borderRadius: 12,
+            padding: 16,
+            color: theme.text,
+            fontSize: 16,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '0D',
+        },
+        textArea: {
+            minHeight: 100,
+        },
+        categoryRow: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 10,
+        },
+        categoryChip: {
+            paddingVertical: 8,
+            paddingHorizontal: 16,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: theme.textSecondary,
+        },
+        activeCategory: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        categoryText: {
+            color: theme.textSecondary,
+        },
+        activeCategoryText: {
+            color: theme.background,
+            fontWeight: 'bold',
+        },
+        sliderContainer: {
+            marginTop: 10,
+        },
+        sliderTrack: {
+            height: 10,
+            backgroundColor: theme.surface,
+            borderRadius: 5,
+            overflow: 'hidden',
+            marginBottom: 10,
+        },
+        sliderFill: {
+            height: '100%',
+        },
+        sliderButtons: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+        },
+        sliderBtn: {
+            backgroundColor: theme.surface,
+            padding: 10,
+            borderRadius: 20,
+        },
+        imagePlaceholder: {
+            height: 150,
+            backgroundColor: theme.surface,
+            borderRadius: 12,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+            borderStyle: 'dashed',
+            overflow: 'hidden',
+        },
+        previewImage: {
+            width: '100%',
+            height: '100%',
+            borderRadius: 12,
+        },
+        changeImageOverlay: {
+            position: 'absolute',
+            bottom: 10,
+            right: 10,
+            backgroundColor: 'rgba(0,0,0,0.6)',
+            padding: 8,
+            borderRadius: 20,
+        },
+    });

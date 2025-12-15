@@ -1,5 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
+
 import { useTheme } from '../hooks/useTheme';
 
 type FocusTutorialModalProps = {
@@ -24,12 +26,16 @@ export default function FocusTutorialModal({ visible, onClose }: FocusTutorialMo
 
                     <ScrollView showsVerticalScrollIndicator={false}>
                         <Text style={styles.intro}>
-                            Shift your vibration from resistance to relief. Based on the teachings of Abraham-Hicks.
+                            Shift your vibration from resistance to relief. Based on the teachings
+                            of Abraham-Hicks.
                         </Text>
 
                         <View style={styles.stepContainer}>
                             <Text style={styles.stepTitle}>1. The Center (Contrast)</Text>
-                            <Text style={styles.stepDesc}>Identify the negative thought or situation that is bothering you. Place it in the center.</Text>
+                            <Text style={styles.stepDesc}>
+                                Identify the negative thought or situation that is bothering you.
+                                Place it in the center.
+                            </Text>
                         </View>
 
                         <View style={styles.arrowContainer}>
@@ -38,7 +44,9 @@ export default function FocusTutorialModal({ visible, onClose }: FocusTutorialMo
 
                         <View style={styles.stepContainer}>
                             <Text style={styles.stepTitle}>2. The Goal (Desire)</Text>
-                            <Text style={styles.stepDesc}>What do you WANT to feel instead? This is your destination.</Text>
+                            <Text style={styles.stepDesc}>
+                                What do you WANT to feel instead? This is your destination.
+                            </Text>
                         </View>
 
                         <View style={styles.arrowContainer}>
@@ -48,12 +56,13 @@ export default function FocusTutorialModal({ visible, onClose }: FocusTutorialMo
                         <View style={styles.stepContainer}>
                             <Text style={styles.stepTitle}>3. The 12 Spokes (Bridge)</Text>
                             <Text style={styles.stepDesc}>
-                                Start writing general, soothing statements that you can believe *right now*.
-                                {"\n\n"}
+                                Start writing general, soothing statements that you can believe
+                                *right now*.
+                                {'\n\n'}
                                 Start slow: "It's possible things could get better..."
-                                {"\n"}
+                                {'\n'}
                                 Build momentum: "I've handled tough things before..."
-                                {"\n"}
+                                {'\n'}
                                 Until you reach the goal feeling.
                             </Text>
                         </View>
@@ -66,61 +75,62 @@ export default function FocusTutorialModal({ visible, onClose }: FocusTutorialMo
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    modalOverlay: {
-        flex: 1,
-        backgroundColor: theme.overlay,
-        justifyContent: 'flex-end',
-    },
-    modalContent: {
-        backgroundColor: theme.surface,
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        height: '70%',
-        padding: 20,
-    },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 20,
-    },
-    title: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: theme.text,
-    },
-    closeButton: {
-        padding: 5,
-        backgroundColor: theme.textSecondary + '1A',
-        borderRadius: 20,
-    },
-    intro: {
-        color: theme.textSecondary,
-        marginBottom: 20,
-        fontSize: 15,
-        lineHeight: 22,
-    },
-    stepContainer: {
-        backgroundColor: theme.primary + '0D',
-        padding: 16,
-        borderRadius: 16,
-        borderLeftWidth: 3,
-        borderLeftColor: theme.primary,
-    },
-    stepTitle: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        color: theme.primary,
-        marginBottom: 4,
-    },
-    stepDesc: {
-        color: theme.text,
-        fontSize: 14,
-        lineHeight: 20,
-    },
-    arrowContainer: {
-        alignItems: 'center',
-        marginVertical: 10,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        modalOverlay: {
+            flex: 1,
+            backgroundColor: theme.overlay,
+            justifyContent: 'flex-end',
+        },
+        modalContent: {
+            backgroundColor: theme.surface,
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            height: '70%',
+            padding: 20,
+        },
+        header: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: 20,
+        },
+        title: {
+            fontSize: 22,
+            fontWeight: 'bold',
+            color: theme.text,
+        },
+        closeButton: {
+            padding: 5,
+            backgroundColor: theme.textSecondary + '1A',
+            borderRadius: 20,
+        },
+        intro: {
+            color: theme.textSecondary,
+            marginBottom: 20,
+            fontSize: 15,
+            lineHeight: 22,
+        },
+        stepContainer: {
+            backgroundColor: theme.primary + '0D',
+            padding: 16,
+            borderRadius: 16,
+            borderLeftWidth: 3,
+            borderLeftColor: theme.primary,
+        },
+        stepTitle: {
+            fontSize: 16,
+            fontWeight: 'bold',
+            color: theme.primary,
+            marginBottom: 4,
+        },
+        stepDesc: {
+            color: theme.text,
+            fontSize: 14,
+            lineHeight: 20,
+        },
+        arrowContainer: {
+            alignItems: 'center',
+            marginVertical: 10,
+        },
+    });

@@ -1,6 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
+
 import {
     Animated,
     Keyboard,
@@ -10,20 +9,26 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    View
+    View,
 } from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useTheme } from '../../hooks/useTheme';
+
 import ReleaseTutorialModal from '@/components/ReleaseTutorialModal';
 
+import { useTheme } from '../../hooks/useTheme';
+
 const AFFIRMATIONS = [
-    "I am safe. This feeling is passing.",
-    "I release what I cannot control.",
-    "All is well in my world.",
-    "I am guided and protected.",
-    "Peace is my natural state.",
-    "My breath anchors me to the present.",
-    "I let go and trust the flow."
+    'I am safe. This feeling is passing.',
+    'I release what I cannot control.',
+    'All is well in my world.',
+    'I am guided and protected.',
+    'Peace is my natural state.',
+    'My breath anchors me to the present.',
+    'I let go and trust the flow.',
 ];
 
 export default function ReleaseScreen() {
@@ -106,8 +111,8 @@ export default function ReleaseScreen() {
                     <Text style={styles.introTitle}>Vent Without Filter</Text>
                     <Text style={styles.introText}>
                         Write everything that is bothering you. Don't hold back.
-                        {"\n\n"}This space is private and temporary.
-                        {"\n\n"}You have 3 minutes.
+                        {'\n\n'}This space is private and temporary.
+                        {'\n\n'}You have 3 minutes.
                     </Text>
                     <TouchableOpacity style={styles.primaryButton} onPress={startSession}>
                         <Text style={styles.primaryButtonText}>Start Writing</Text>
@@ -165,7 +170,8 @@ export default function ReleaseScreen() {
                     <View style={styles.suggestionBox}>
                         <Text style={styles.suggestionTitle}>Next Step:</Text>
                         <Text style={styles.suggestionText}>
-                            Take 3 deep breaths, or go for a short walk. Change your state physically.
+                            Take 3 deep breaths, or go for a short walk. Change your state
+                            physically.
                         </Text>
                     </View>
 
@@ -180,175 +186,176 @@ export default function ReleaseScreen() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '1A',
-    },
-    backButton: { padding: 8 },
-    helpButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    introContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 30,
-    },
-    iconCircle: {
-        width: 120,
-        height: 120,
-        borderRadius: 60,
-        backgroundColor: theme.error + '1A',
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 30,
-    },
-    introTitle: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: theme.text,
-        marginBottom: 16,
-    },
-    introText: {
-        fontSize: 16,
-        color: theme.textSecondary,
-        textAlign: 'center',
-        lineHeight: 24,
-        marginBottom: 40,
-    },
-    writingContainer: {
-        flex: 1,
-        padding: 20,
-    },
-    timerBadge: {
-        alignSelf: 'center',
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 6,
-        backgroundColor: theme.surface,
-        paddingHorizontal: 16,
-        paddingVertical: 8,
-        borderRadius: 20,
-        marginBottom: 20,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-    },
-    timerText: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        fontVariant: ['tabular-nums'],
-        color: theme.text,
-    },
-    input: {
-        flex: 1,
-        backgroundColor: theme.surface,
-        borderRadius: 16,
-        padding: 20,
-        fontSize: 16,
-        color: theme.text,
-        lineHeight: 24,
-        marginBottom: 20,
-    },
-    releaseButton: {
-        backgroundColor: theme.error,
-        paddingVertical: 16,
-        borderRadius: 30,
-        alignItems: 'center',
-        shadowColor: theme.error,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 5,
-    },
-    releaseButtonText: {
-        color: '#FFF',
-        fontWeight: 'bold',
-        fontSize: 16,
-    },
-    primaryButton: {
-        backgroundColor: theme.primary,
-        paddingVertical: 16,
-        paddingHorizontal: 40,
-        borderRadius: 30,
-        alignItems: 'center',
-        width: '100%',
-    },
-    primaryButtonText: {
-        color: theme.background,
-        fontWeight: 'bold',
-        fontSize: 16,
-    },
-    reframingContainer: {
-        flex: 1,
-        padding: 30,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    successIcon: {
-        marginBottom: 20,
-    },
-    reframeTitle: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: theme.text,
-        marginBottom: 8,
-    },
-    reframeSubtitle: {
-        fontSize: 16,
-        color: theme.textSecondary,
-        marginBottom: 30,
-    },
-    affirmationCard: {
-        backgroundColor: theme.surface,
-        width: '100%',
-        padding: 20,
-        borderRadius: 20,
-        marginBottom: 30,
-        gap: 16,
-    },
-    affRow: {
-        flexDirection: 'row',
-        gap: 12,
-        alignItems: 'center',
-    },
-    affText: {
-        fontSize: 15,
-        color: theme.text,
-        flex: 1,
-        lineHeight: 22,
-    },
-    suggestionBox: {
-        backgroundColor: theme.primary + '1A',
-        padding: 20,
-        borderRadius: 16,
-        width: '100%',
-        marginBottom: 30,
-        alignItems: 'center',
-    },
-    suggestionTitle: {
-        color: theme.primary,
-        fontWeight: 'bold',
-        marginBottom: 6,
-        textTransform: 'uppercase',
-        fontSize: 12,
-    },
-    suggestionText: {
-        color: theme.text,
-        textAlign: 'center',
-        fontSize: 14,
-        lineHeight: 20,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '1A',
+        },
+        backButton: { padding: 8 },
+        helpButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        introContainer: {
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: 30,
+        },
+        iconCircle: {
+            width: 120,
+            height: 120,
+            borderRadius: 60,
+            backgroundColor: theme.error + '1A',
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginBottom: 30,
+        },
+        introTitle: {
+            fontSize: 24,
+            fontWeight: 'bold',
+            color: theme.text,
+            marginBottom: 16,
+        },
+        introText: {
+            fontSize: 16,
+            color: theme.textSecondary,
+            textAlign: 'center',
+            lineHeight: 24,
+            marginBottom: 40,
+        },
+        writingContainer: {
+            flex: 1,
+            padding: 20,
+        },
+        timerBadge: {
+            alignSelf: 'center',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 6,
+            backgroundColor: theme.surface,
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+            borderRadius: 20,
+            marginBottom: 20,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+        },
+        timerText: {
+            fontSize: 16,
+            fontWeight: 'bold',
+            fontVariant: ['tabular-nums'],
+            color: theme.text,
+        },
+        input: {
+            flex: 1,
+            backgroundColor: theme.surface,
+            borderRadius: 16,
+            padding: 20,
+            fontSize: 16,
+            color: theme.text,
+            lineHeight: 24,
+            marginBottom: 20,
+        },
+        releaseButton: {
+            backgroundColor: theme.error,
+            paddingVertical: 16,
+            borderRadius: 30,
+            alignItems: 'center',
+            shadowColor: theme.error,
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 8,
+            elevation: 5,
+        },
+        releaseButtonText: {
+            color: '#FFF',
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+        primaryButton: {
+            backgroundColor: theme.primary,
+            paddingVertical: 16,
+            paddingHorizontal: 40,
+            borderRadius: 30,
+            alignItems: 'center',
+            width: '100%',
+        },
+        primaryButtonText: {
+            color: theme.background,
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+        reframingContainer: {
+            flex: 1,
+            padding: 30,
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        successIcon: {
+            marginBottom: 20,
+        },
+        reframeTitle: {
+            fontSize: 22,
+            fontWeight: 'bold',
+            color: theme.text,
+            marginBottom: 8,
+        },
+        reframeSubtitle: {
+            fontSize: 16,
+            color: theme.textSecondary,
+            marginBottom: 30,
+        },
+        affirmationCard: {
+            backgroundColor: theme.surface,
+            width: '100%',
+            padding: 20,
+            borderRadius: 20,
+            marginBottom: 30,
+            gap: 16,
+        },
+        affRow: {
+            flexDirection: 'row',
+            gap: 12,
+            alignItems: 'center',
+        },
+        affText: {
+            fontSize: 15,
+            color: theme.text,
+            flex: 1,
+            lineHeight: 22,
+        },
+        suggestionBox: {
+            backgroundColor: theme.primary + '1A',
+            padding: 20,
+            borderRadius: 16,
+            width: '100%',
+            marginBottom: 30,
+            alignItems: 'center',
+        },
+        suggestionTitle: {
+            color: theme.primary,
+            fontWeight: 'bold',
+            marginBottom: 6,
+            textTransform: 'uppercase',
+            fontSize: 12,
+        },
+        suggestionText: {
+            color: theme.text,
+            textAlign: 'center',
+            fontSize: 14,
+            lineHeight: 20,
+        },
+    });

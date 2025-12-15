@@ -1,8 +1,22 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+import {
+    Alert,
+    FlatList,
+    KeyboardAvoidingView,
+    Platform,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import ActionTutorialModal from '../../components/ActionTutorialModal';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -37,7 +51,7 @@ export default function ActionsScreen() {
             setNewItem('');
             loadActions();
         } catch (e) {
-            Alert.alert("Error", "Could not add action.");
+            Alert.alert('Error', 'Could not add action.');
         }
     };
 
@@ -45,19 +59,29 @@ export default function ActionsScreen() {
         try {
             await Database.toggleAction(id, status);
             // Optimistic update locally for speed
-            setActions(prev => prev.map(a => a.id === id ? { ...a, status: a.status === 'completed' ? 'pending' : 'completed' } : a));
-        } catch (e) { console.error(e); }
+            setActions((prev) =>
+                prev.map((a) =>
+                    a.id === id
+                        ? { ...a, status: a.status === 'completed' ? 'pending' : 'completed' }
+                        : a,
+                ),
+            );
+        } catch (e) {
+            console.error(e);
+        }
     };
 
     const deleteAction = (id: number) => {
-        Alert.alert("Delete", "Remove this action?", [
-            { text: "Cancel", style: "cancel" },
+        Alert.alert('Delete', 'Remove this action?', [
+            { text: 'Cancel', style: 'cancel' },
             {
-                text: "Delete", style: "destructive", onPress: async () => {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: async () => {
                     await Database.deleteAction(id);
                     loadActions();
-                }
-            }
+                },
+            },
         ]);
     };
 
@@ -72,17 +96,15 @@ export default function ActionsScreen() {
                 <View style={[styles.checkbox, isDone && styles.checkboxDone]}>
                     {isDone && <Ionicons name="checkmark" size={16} color="#FFF" />}
                 </View>
-                <Text style={[styles.cardText, isDone && styles.textDone]}>
-                    {item.title}
-                </Text>
+                <Text style={[styles.cardText, isDone && styles.textDone]}>{item.title}</Text>
             </TouchableOpacity>
         );
     };
 
     // Calculate progress
-    const completedCount = actions.filter(a => a.status === 'completed').length;
+    const completedCount = actions.filter((a) => a.status === 'completed').length;
     const totalCount = actions.length;
-    const progress = totalCount === 0 ? 0 : (completedCount / totalCount);
+    const progress = totalCount === 0 ? 0 : completedCount / totalCount;
 
     return (
         <SafeAreaView style={styles.container} edges={['top']}>
@@ -93,7 +115,10 @@ export default function ActionsScreen() {
                     <Ionicons name="arrow-back" size={24} color={theme.text} />
                 </TouchableOpacity>
                 <Text style={styles.title}>Action Planner</Text>
-                <TouchableOpacity onPress={() => setTutorialVisible(true)} style={styles.backButton}>
+                <TouchableOpacity
+                    onPress={() => setTutorialVisible(true)}
+                    style={styles.backButton}
+                >
                     <Ionicons name="information-circle-outline" size={24} color={theme.primary} />
                 </TouchableOpacity>
             </View>
@@ -101,7 +126,9 @@ export default function ActionsScreen() {
             <View style={styles.summaryContainer}>
                 <View style={styles.summaryRow}>
                     <Text style={styles.summaryText}>Today's Progress</Text>
-                    <Text style={styles.summaryCount}>{completedCount}/{totalCount}</Text>
+                    <Text style={styles.summaryCount}>
+                        {completedCount}/{totalCount}
+                    </Text>
                 </View>
                 <View style={styles.progressBarBg}>
                     <View style={[styles.progressBarFill, { width: `${progress * 100}%` }]} />
@@ -111,11 +138,13 @@ export default function ActionsScreen() {
             <FlatList
                 data={actions}
                 renderItem={renderItem}
-                keyExtractor={item => item.id.toString()}
+                keyExtractor={(item) => item.id.toString()}
                 contentContainerStyle={styles.listContent}
                 ListEmptyComponent={
                     <View style={styles.emptyContainer}>
-                        <Text style={styles.emptyText}>No actions yet. What is one small step you can take today?</Text>
+                        <Text style={styles.emptyText}>
+                            No actions yet. What is one small step you can take today?
+                        </Text>
                     </View>
                 }
             />
@@ -138,133 +167,137 @@ export default function ActionsScreen() {
                 </TouchableOpacity>
             </KeyboardAvoidingView>
 
-            <ActionTutorialModal visible={tutorialVisible} onClose={() => setTutorialVisible(false)} />
+            <ActionTutorialModal
+                visible={tutorialVisible}
+                onClose={() => setTutorialVisible(false)}
+            />
         </SafeAreaView>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '1A',
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    summaryContainer: {
-        padding: 20,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '1A',
-    },
-    summaryRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: 10,
-    },
-    summaryText: {
-        color: theme.textSecondary,
-        fontWeight: '600',
-    },
-    summaryCount: {
-        color: theme.text,
-        fontWeight: 'bold',
-    },
-    progressBarBg: {
-        height: 6,
-        backgroundColor: theme.surface,
-        borderRadius: 3,
-        overflow: 'hidden',
-    },
-    progressBarFill: {
-        height: '100%',
-        backgroundColor: theme.success,
-    },
-    listContent: {
-        padding: 20,
-        paddingBottom: 100,
-    },
-    card: {
-        backgroundColor: theme.surface,
-        borderRadius: 12,
-        padding: 16,
-        marginBottom: 12,
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '1A',
-    },
-    cardDone: {
-        opacity: 0.6,
-    },
-    checkbox: {
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        borderWidth: 2,
-        borderColor: theme.primary,
-        marginRight: 16,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    checkboxDone: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    cardText: {
-        color: theme.text,
-        fontSize: 16,
-        flex: 1,
-    },
-    textDone: {
-        textDecorationLine: 'line-through',
-        color: theme.textSecondary,
-    },
-    emptyContainer: {
-        alignItems: 'center',
-        padding: 40,
-    },
-    emptyText: {
-        color: theme.textSecondary,
-        textAlign: 'center',
-        fontStyle: 'italic',
-    },
-    inputContainer: {
-        padding: 20,
-        backgroundColor: theme.surface,
-        flexDirection: 'row',
-        alignItems: 'center',
-        borderTopWidth: 1,
-        borderTopColor: theme.textSecondary + '1A',
-    },
-    input: {
-        flex: 1,
-        backgroundColor: theme.background,
-        borderRadius: 25,
-        paddingHorizontal: 20,
-        paddingVertical: 12,
-        color: theme.text,
-        marginRight: 12,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-    },
-    addButton: {
-        width: 48,
-        height: 48,
-        borderRadius: 24,
-        backgroundColor: theme.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '1A',
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        summaryContainer: {
+            padding: 20,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '1A',
+        },
+        summaryRow: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginBottom: 10,
+        },
+        summaryText: {
+            color: theme.textSecondary,
+            fontWeight: '600',
+        },
+        summaryCount: {
+            color: theme.text,
+            fontWeight: 'bold',
+        },
+        progressBarBg: {
+            height: 6,
+            backgroundColor: theme.surface,
+            borderRadius: 3,
+            overflow: 'hidden',
+        },
+        progressBarFill: {
+            height: '100%',
+            backgroundColor: theme.success,
+        },
+        listContent: {
+            padding: 20,
+            paddingBottom: 100,
+        },
+        card: {
+            backgroundColor: theme.surface,
+            borderRadius: 12,
+            padding: 16,
+            marginBottom: 12,
+            flexDirection: 'row',
+            alignItems: 'center',
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '1A',
+        },
+        cardDone: {
+            opacity: 0.6,
+        },
+        checkbox: {
+            width: 24,
+            height: 24,
+            borderRadius: 12,
+            borderWidth: 2,
+            borderColor: theme.primary,
+            marginRight: 16,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+        checkboxDone: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        cardText: {
+            color: theme.text,
+            fontSize: 16,
+            flex: 1,
+        },
+        textDone: {
+            textDecorationLine: 'line-through',
+            color: theme.textSecondary,
+        },
+        emptyContainer: {
+            alignItems: 'center',
+            padding: 40,
+        },
+        emptyText: {
+            color: theme.textSecondary,
+            textAlign: 'center',
+            fontStyle: 'italic',
+        },
+        inputContainer: {
+            padding: 20,
+            backgroundColor: theme.surface,
+            flexDirection: 'row',
+            alignItems: 'center',
+            borderTopWidth: 1,
+            borderTopColor: theme.textSecondary + '1A',
+        },
+        input: {
+            flex: 1,
+            backgroundColor: theme.background,
+            borderRadius: 25,
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            color: theme.text,
+            marginRight: 12,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+        },
+        addButton: {
+            width: 48,
+            height: 48,
+            borderRadius: 24,
+            backgroundColor: theme.primary,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+    });

@@ -1,8 +1,22 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+import {
+    Alert,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
 
@@ -26,13 +40,13 @@ export default function CreateFocusWheelScreen() {
             await Database.addFocusWheel({
                 negative_thought: negativeThought,
                 positive_goal: positiveGoal,
-                statements: statements.filter(s => s.trim().length > 0)
+                statements: statements.filter((s) => s.trim().length > 0),
             });
             // We need to trigger reload on prev screen, handled by router replacement usually or listener
             // For now simple push back
             router.replace('/focus' as any);
         } catch (e) {
-            Alert.alert("Error", "Could not save wheel.");
+            Alert.alert('Error', 'Could not save wheel.');
             setLoading(false);
         }
     };
@@ -68,7 +82,10 @@ export default function CreateFocusWheelScreen() {
             />
 
             <TouchableOpacity
-                style={[styles.nextButton, (!negativeThought || !positiveGoal) && styles.disabledButton]}
+                style={[
+                    styles.nextButton,
+                    (!negativeThought || !positiveGoal) && styles.disabledButton,
+                ]}
                 onPress={() => {
                     if (negativeThought && positiveGoal) setStep(2);
                 }}
@@ -97,7 +114,7 @@ export default function CreateFocusWheelScreen() {
                     <Text style={styles.indexLabel}>{index + 1}.</Text>
                     <TextInput
                         style={styles.statementInput}
-                        placeholder={index === 0 ? "It's possible that..." : "And..."}
+                        placeholder={index === 0 ? "It's possible that..." : 'And...'}
                         placeholderTextColor={theme.textSecondary + '80'}
                         value={stmt}
                         onChangeText={(t) => updateStatement(index, t)}
@@ -116,7 +133,10 @@ export default function CreateFocusWheelScreen() {
             <Stack.Screen options={{ headerShown: false }} />
 
             <View style={styles.header}>
-                <TouchableOpacity onPress={() => step === 1 ? router.back() : setStep(1)} style={styles.backButton}>
+                <TouchableOpacity
+                    onPress={() => (step === 1 ? router.back() : setStep(1))}
+                    style={styles.backButton}
+                >
                     <Ionicons name="arrow-back" size={24} color={theme.text} />
                 </TouchableOpacity>
                 <Text style={styles.title}>New Focus Wheel</Text>
@@ -137,128 +157,129 @@ export default function CreateFocusWheelScreen() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '1A',
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    scrollContent: {
-        padding: 20,
-    },
-    stepContent: {
-        flex: 1,
-    },
-    stepTitle: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: theme.primary,
-        marginBottom: 20,
-    },
-    label: {
-        color: theme.textSecondary,
-        marginBottom: 8,
-        fontWeight: '600',
-    },
-    input: {
-        backgroundColor: theme.surface,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-        borderRadius: 12,
-        padding: 16,
-        color: theme.text,
-        marginBottom: 25,
-        minHeight: 80,
-        textAlignVertical: 'top',
-    },
-    nextButton: {
-        backgroundColor: theme.primary,
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 18,
-        borderRadius: 30,
-        marginTop: 20,
-        gap: 8,
-    },
-    disabledButton: {
-        opacity: 0.5,
-    },
-    nextButtonText: {
-        color: theme.background,
-        fontWeight: 'bold',
-        fontSize: 16,
-    },
-    // Statements Step
-    contextHeader: {
-        backgroundColor: theme.surface,
-        padding: 16,
-        borderRadius: 12,
-        marginBottom: 20,
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '1A',
-    },
-    contextNegative: {
-        color: theme.error,
-        fontWeight: '500',
-        marginBottom: 4,
-    },
-    contextPositive: {
-        color: theme.success,
-        fontWeight: 'bold',
-        marginTop: 4,
-        fontSize: 16,
-    },
-    instruction: {
-        color: theme.textSecondary,
-        marginBottom: 20,
-        fontStyle: 'italic',
-    },
-    inputRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 12,
-    },
-    indexLabel: {
-        width: 30,
-        color: theme.textSecondary,
-        fontWeight: 'bold',
-    },
-    statementInput: {
-        flex: 1,
-        backgroundColor: theme.surface,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-        borderRadius: 8,
-        padding: 12,
-        color: theme.text,
-    },
-    saveButton: {
-        backgroundColor: theme.success,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 18,
-        borderRadius: 30,
-        marginTop: 30,
-    },
-    saveButtonText: {
-        color: '#FFF',
-        fontWeight: 'bold',
-        fontSize: 16,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '1A',
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        scrollContent: {
+            padding: 20,
+        },
+        stepContent: {
+            flex: 1,
+        },
+        stepTitle: {
+            fontSize: 22,
+            fontWeight: 'bold',
+            color: theme.primary,
+            marginBottom: 20,
+        },
+        label: {
+            color: theme.textSecondary,
+            marginBottom: 8,
+            fontWeight: '600',
+        },
+        input: {
+            backgroundColor: theme.surface,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+            borderRadius: 12,
+            padding: 16,
+            color: theme.text,
+            marginBottom: 25,
+            minHeight: 80,
+            textAlignVertical: 'top',
+        },
+        nextButton: {
+            backgroundColor: theme.primary,
+            flexDirection: 'row',
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: 18,
+            borderRadius: 30,
+            marginTop: 20,
+            gap: 8,
+        },
+        disabledButton: {
+            opacity: 0.5,
+        },
+        nextButtonText: {
+            color: theme.background,
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+        // Statements Step
+        contextHeader: {
+            backgroundColor: theme.surface,
+            padding: 16,
+            borderRadius: 12,
+            marginBottom: 20,
+            alignItems: 'center',
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '1A',
+        },
+        contextNegative: {
+            color: theme.error,
+            fontWeight: '500',
+            marginBottom: 4,
+        },
+        contextPositive: {
+            color: theme.success,
+            fontWeight: 'bold',
+            marginTop: 4,
+            fontSize: 16,
+        },
+        instruction: {
+            color: theme.textSecondary,
+            marginBottom: 20,
+            fontStyle: 'italic',
+        },
+        inputRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 12,
+        },
+        indexLabel: {
+            width: 30,
+            color: theme.textSecondary,
+            fontWeight: 'bold',
+        },
+        statementInput: {
+            flex: 1,
+            backgroundColor: theme.surface,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+            borderRadius: 8,
+            padding: 12,
+            color: theme.text,
+        },
+        saveButton: {
+            backgroundColor: theme.success,
+            justifyContent: 'center',
+            alignItems: 'center',
+            padding: 18,
+            borderRadius: 30,
+            marginTop: 30,
+        },
+        saveButtonText: {
+            color: '#FFF',
+            fontWeight: 'bold',
+            fontSize: 16,
+        },
+    });

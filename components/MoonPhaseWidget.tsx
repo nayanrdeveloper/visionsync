@@ -1,7 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
+
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
+
 import { useTheme } from '../hooks/useTheme';
 import { getMoonPhase } from '../utils/moonPhase';
 import MoonRitualModal from './MoonRitualModal';
@@ -47,7 +51,11 @@ export default function MoonPhaseWidget() {
 
     return (
         <>
-            <TouchableOpacity style={styles.container} onPress={() => setModalVisible(true)} activeOpacity={0.8}>
+            <TouchableOpacity
+                style={styles.container}
+                onPress={() => setModalVisible(true)}
+                activeOpacity={0.8}
+            >
                 <View style={styles.header}>
                     <Text style={styles.headerTitle}>Cosmic Alignment</Text>
                     <Ionicons name="planet-outline" size={16} color={theme.primary} />
@@ -79,58 +87,59 @@ export default function MoonPhaseWidget() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        backgroundColor: theme.surface,
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 20,
-        marginHorizontal: 0, // In case parent has padding
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '1A',
-    },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 12,
-    },
-    headerTitle: {
-        fontSize: 12,
-        fontWeight: 'bold',
-        color: theme.textSecondary,
-        textTransform: 'uppercase',
-        letterSpacing: 1,
-    },
-    content: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    moonIcon: {
-        fontSize: 42,
-        marginRight: 16,
-    },
-    infoContainer: {
-        flex: 1,
-    },
-    phaseTitle: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginBottom: 4,
-    },
-    ritualText: {
-        color: theme.text,
-        fontSize: 14,
-        marginBottom: 4,
-    },
-    ritualHighlight: {
-        color: theme.primary,
-        fontWeight: 'bold',
-    },
-    descriptionText: {
-        color: theme.textSecondary,
-        fontSize: 12,
-        lineHeight: 16,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            backgroundColor: theme.surface,
+            borderRadius: 16,
+            padding: 16,
+            marginBottom: 20,
+            marginHorizontal: 0, // In case parent has padding
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '1A',
+        },
+        header: {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: 12,
+        },
+        headerTitle: {
+            fontSize: 12,
+            fontWeight: 'bold',
+            color: theme.textSecondary,
+            textTransform: 'uppercase',
+            letterSpacing: 1,
+        },
+        content: {
+            flexDirection: 'row',
+            alignItems: 'center',
+        },
+        moonIcon: {
+            fontSize: 42,
+            marginRight: 16,
+        },
+        infoContainer: {
+            flex: 1,
+        },
+        phaseTitle: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+            marginBottom: 4,
+        },
+        ritualText: {
+            color: theme.text,
+            fontSize: 14,
+            marginBottom: 4,
+        },
+        ritualHighlight: {
+            color: theme.primary,
+            fontWeight: 'bold',
+        },
+        descriptionText: {
+            color: theme.textSecondary,
+            fontSize: 12,
+            lineHeight: 16,
+        },
+    });

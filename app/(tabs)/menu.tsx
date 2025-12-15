@@ -1,7 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import MoonPhaseWidget from '../../components/MoonPhaseWidget';
 import { useTheme } from '../../hooks/useTheme';
 
@@ -63,7 +66,9 @@ export default function MenuScreen() {
                     </View>
                     <View style={styles.cardInfo}>
                         <Text style={styles.cardTitle}>Affirmation Studio</Text>
-                        <Text style={styles.cardDesc}>Reprogram with powerful "I Am" statements.</Text>
+                        <Text style={styles.cardDesc}>
+                            Reprogram with powerful "I Am" statements.
+                        </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={24} color={theme.textSecondary} />
                 </TouchableOpacity>
@@ -71,7 +76,9 @@ export default function MenuScreen() {
                 {/* 55x5 Option */}
                 <TouchableOpacity
                     style={styles.card}
-                    onPress={() => router.push({ pathname: '/practices/list', params: { type: '55x5' } })}
+                    onPress={() =>
+                        router.push({ pathname: '/practices/list', params: { type: '55x5' } })
+                    }
                 >
                     <View style={[styles.iconContainer, { backgroundColor: theme.primary + '1A' }]}>
                         <Text style={[styles.iconText, { color: theme.primary }]}>55</Text>
@@ -86,9 +93,13 @@ export default function MenuScreen() {
                 {/* 369 Option */}
                 <TouchableOpacity
                     style={styles.card}
-                    onPress={() => router.push({ pathname: '/practices/list', params: { type: '369' } })}
+                    onPress={() =>
+                        router.push({ pathname: '/practices/list', params: { type: '369' } })
+                    }
                 >
-                    <View style={[styles.iconContainer, { backgroundColor: theme.secondary + '1A' }]}>
+                    <View
+                        style={[styles.iconContainer, { backgroundColor: theme.secondary + '1A' }]}
+                    >
                         <Text style={[styles.iconText, { color: theme.secondary }]}>369</Text>
                     </View>
                     <View style={styles.cardInfo}>
@@ -99,10 +110,7 @@ export default function MenuScreen() {
                 </TouchableOpacity>
 
                 {/* Audio Lab Option */}
-                <TouchableOpacity
-                    style={styles.card}
-                    onPress={() => router.push('/audio' as any)}
-                >
+                <TouchableOpacity style={styles.card} onPress={() => router.push('/audio' as any)}>
                     <View style={[styles.iconContainer, { backgroundColor: theme.error + '1A' }]}>
                         <Ionicons name="mic-outline" size={32} color={theme.error} />
                     </View>
@@ -129,25 +137,21 @@ export default function MenuScreen() {
                 </TouchableOpacity>
 
                 {/* Focus Wheel Option */}
-                <TouchableOpacity
-                    style={styles.card}
-                    onPress={() => router.push('/focus' as any)}
-                >
+                <TouchableOpacity style={styles.card} onPress={() => router.push('/focus' as any)}>
                     <View style={[styles.iconContainer, { backgroundColor: theme.primary + '1A' }]}>
                         <Ionicons name="aperture-outline" size={32} color={theme.primary} />
                     </View>
                     <View style={styles.cardInfo}>
                         <Text style={styles.cardTitle}>Focus Wheel</Text>
-                        <Text style={styles.cardDesc}>Shift vibration from negative to positive.</Text>
+                        <Text style={styles.cardDesc}>
+                            Shift vibration from negative to positive.
+                        </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={24} color={theme.textSecondary} />
                 </TouchableOpacity>
 
                 {/* Magic Check Option */}
-                <TouchableOpacity
-                    style={styles.card}
-                    onPress={() => router.push('/checks' as any)}
-                >
+                <TouchableOpacity style={styles.card} onPress={() => router.push('/checks' as any)}>
                     <View style={[styles.iconContainer, { backgroundColor: theme.success + '1A' }]}>
                         <Ionicons name="cash-outline" size={32} color={theme.success} />
                     </View>
@@ -159,11 +163,10 @@ export default function MenuScreen() {
                 </TouchableOpacity>
 
                 {/* 17s Timer Option */}
-                <TouchableOpacity
-                    style={styles.card}
-                    onPress={() => router.push('/timer' as any)}
-                >
-                    <View style={[styles.iconContainer, { backgroundColor: theme.secondary + '1A' }]}>
+                <TouchableOpacity style={styles.card} onPress={() => router.push('/timer' as any)}>
+                    <View
+                        style={[styles.iconContainer, { backgroundColor: theme.secondary + '1A' }]}
+                    >
                         <Ionicons name="hourglass-outline" size={32} color={theme.secondary} />
                     </View>
                     <View style={styles.cardInfo}>
@@ -190,7 +193,12 @@ export default function MenuScreen() {
 
                 {/* Coming Soon: Meditation */}
                 <View style={[styles.card, { opacity: 0.5 }]}>
-                    <View style={[styles.iconContainer, { backgroundColor: theme.textSecondary + '1A' }]}>
+                    <View
+                        style={[
+                            styles.iconContainer,
+                            { backgroundColor: theme.textSecondary + '1A' },
+                        ]}
+                    >
                         <Ionicons name="leaf-outline" size={32} color={theme.textSecondary} />
                     </View>
                     <View style={styles.cardInfo}>
@@ -198,72 +206,72 @@ export default function MenuScreen() {
                         <Text style={styles.cardDesc}>Coming Soon.</Text>
                     </View>
                 </View>
-
             </ScrollView>
         </SafeAreaView>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        padding: 20,
-        paddingBottom: 10,
-    },
-    title: {
-        color: theme.text,
-        fontSize: 24,
-        fontWeight: 'bold',
-    },
-    subtitle: {
-        color: theme.textSecondary,
-        fontSize: 16,
-        marginBottom: 20,
-    },
-    content: {
-        padding: 20,
-    },
-    card: {
-        backgroundColor: theme.surface,
-        borderRadius: 20,
-        padding: 20,
-        marginBottom: 20,
-        flexDirection: 'row',
-        alignItems: 'center',
-        shadowColor: theme.text,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
-        elevation: 2,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '1A',
-    },
-    iconContainer: {
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: 20,
-    },
-    iconText: {
-        fontSize: 20,
-        fontWeight: '900',
-    },
-    cardInfo: {
-        flex: 1,
-    },
-    cardTitle: {
-        color: theme.text,
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginBottom: 4,
-    },
-    cardDesc: {
-        color: theme.textSecondary,
-        fontSize: 14,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            padding: 20,
+            paddingBottom: 10,
+        },
+        title: {
+            color: theme.text,
+            fontSize: 24,
+            fontWeight: 'bold',
+        },
+        subtitle: {
+            color: theme.textSecondary,
+            fontSize: 16,
+            marginBottom: 20,
+        },
+        content: {
+            padding: 20,
+        },
+        card: {
+            backgroundColor: theme.surface,
+            borderRadius: 20,
+            padding: 20,
+            marginBottom: 20,
+            flexDirection: 'row',
+            alignItems: 'center',
+            shadowColor: theme.text,
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.05,
+            shadowRadius: 4,
+            elevation: 2,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '1A',
+        },
+        iconContainer: {
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginRight: 20,
+        },
+        iconText: {
+            fontSize: 20,
+            fontWeight: '900',
+        },
+        cardInfo: {
+            flex: 1,
+        },
+        cardTitle: {
+            color: theme.text,
+            fontSize: 18,
+            fontWeight: 'bold',
+            marginBottom: 4,
+        },
+        cardDesc: {
+            color: theme.textSecondary,
+            fontSize: 14,
+        },
+    });

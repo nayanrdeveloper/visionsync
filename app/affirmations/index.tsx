@@ -1,8 +1,22 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, FlatList, Modal, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+import {
+    Alert,
+    FlatList,
+    Modal,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import AffirmationTutorialModal from '../../components/AffirmationTutorialModal';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -12,11 +26,11 @@ const CATEGORIES = ['All', 'Money', 'Health', 'Confidence', 'Love', 'Custom'];
 
 // Seed Data for initial population (would typically go into DB on first run)
 const SEED_AFFIRMATIONS = [
-    { text: "Money flows to me through meaningful work.", category: "Money" },
-    { text: "I am a magnet for financial abundance.", category: "Money" },
-    { text: "Every cell in my body vibrates with energy.", category: "Health" },
-    { text: "I am worthy of love and respect.", category: "Confidence" },
-    { text: "I radiate confidence and grace.", category: "Confidence" }
+    { text: 'Money flows to me through meaningful work.', category: 'Money' },
+    { text: 'I am a magnet for financial abundance.', category: 'Money' },
+    { text: 'Every cell in my body vibrates with energy.', category: 'Health' },
+    { text: 'I am worthy of love and respect.', category: 'Confidence' },
+    { text: 'I radiate confidence and grace.', category: 'Confidence' },
 ];
 
 interface Affirmation {
@@ -73,7 +87,7 @@ export default function AffirmationStudio() {
 
     const handleAdd = async () => {
         if (!newText.trim()) {
-            Alert.alert("Text Required", "Please enter an affirmation.");
+            Alert.alert('Text Required', 'Please enter an affirmation.');
             return;
         }
 
@@ -89,19 +103,21 @@ export default function AffirmationStudio() {
             setActiveCategory('Custom'); // Switch to custom to see it
             loadAffirmations();
         } catch (e) {
-            Alert.alert("Error", "Could not save.");
+            Alert.alert('Error', 'Could not save.');
         }
     };
 
     const handleDelete = (id: number) => {
-        Alert.alert("Delete?", "Remove this affirmation?", [
-            { text: "Cancel", style: "cancel" },
+        Alert.alert('Delete?', 'Remove this affirmation?', [
+            { text: 'Cancel', style: 'cancel' },
             {
-                text: "Delete", style: "destructive", onPress: async () => {
+                text: 'Delete',
+                style: 'destructive',
+                onPress: async () => {
                     await Database.deleteAffirmation(id);
                     loadAffirmations();
-                }
-            }
+                },
+            },
         ]);
     };
 
@@ -110,7 +126,7 @@ export default function AffirmationStudio() {
         // In a real app, we'd start expo-av recording here
         // Simulating duration tick
         const interval = setInterval(() => {
-            setRecordingDuration(d => d + 1);
+            setRecordingDuration((d) => d + 1);
         }, 1000);
         (startRecording as any).interval = interval;
     };
@@ -119,7 +135,7 @@ export default function AffirmationStudio() {
         setIsRecording(false);
         clearInterval((startRecording as any).interval);
         setRecordingDuration(0);
-        Alert.alert("Voice Recorded", "Audio saved (simulated).");
+        Alert.alert('Voice Recorded', 'Audio saved (simulated).');
         // Here we would get the URI and save it to state to be added with handleAdd
     };
 
@@ -130,7 +146,10 @@ export default function AffirmationStudio() {
                 <Text style={styles.affirmationText}>"{item.text}"</Text>
             </View>
             <View style={styles.cardActions}>
-                <TouchableOpacity style={styles.playButton} onPress={() => Alert.alert("Play", "Playing affirmation...")}>
+                <TouchableOpacity
+                    style={styles.playButton}
+                    onPress={() => Alert.alert('Play', 'Playing affirmation...')}
+                >
                     <Ionicons name="play" size={20} color={theme.background} />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.actionIcon}>
@@ -159,14 +178,28 @@ export default function AffirmationStudio() {
 
             {/* Categories */}
             <View style={styles.categoriesContainer}>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoriesScroll}>
-                    {CATEGORIES.map(cat => (
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.categoriesScroll}
+                >
+                    {CATEGORIES.map((cat) => (
                         <TouchableOpacity
                             key={cat}
-                            style={[styles.categoryPill, activeCategory === cat && styles.activeCategoryPill]}
+                            style={[
+                                styles.categoryPill,
+                                activeCategory === cat && styles.activeCategoryPill,
+                            ]}
                             onPress={() => setActiveCategory(cat)}
                         >
-                            <Text style={[styles.categoryText, activeCategory === cat && styles.activeCategoryText]}>{cat}</Text>
+                            <Text
+                                style={[
+                                    styles.categoryText,
+                                    activeCategory === cat && styles.activeCategoryText,
+                                ]}
+                            >
+                                {cat}
+                            </Text>
                         </TouchableOpacity>
                     ))}
                 </ScrollView>
@@ -180,7 +213,9 @@ export default function AffirmationStudio() {
                 ListEmptyComponent={
                     <View style={styles.emptyContainer}>
                         <Text style={styles.emptyText}>No affirmations found.</Text>
-                        <Text style={styles.emptySubtext}>Add your own to start reprogramming.</Text>
+                        <Text style={styles.emptySubtext}>
+                            Add your own to start reprogramming.
+                        </Text>
                     </View>
                 }
             />
@@ -227,24 +262,37 @@ export default function AffirmationStudio() {
                                     // Strong words -> Strong
 
                                     // Priority: Weak > Neutral > Strong (if mixed, usually the weak word kills the vibe?)
-                                    // Or Strong > Neutral > Weak? 
+                                    // Or Strong > Neutral > Weak?
                                     // User said: "I will try" -> Weak. "I am becoming" -> Neutral. "I am" -> Strong.
-
-                                    else if (lower.match(/\b(becoming|learning|improving|starting|process)\b/)) {
+                                    else if (
+                                        lower.match(
+                                            /\b(becoming|learning|improving|starting|process)\b/,
+                                        )
+                                    ) {
                                         strength = 'Neutral';
                                         color = '#F59E0B'; // Orange/Amber
                                         icon = 'time';
-                                    }
-                                    else if (lower.match(/\b(i am|i have|i create|i choose|done|thank you)\b/)) {
+                                    } else if (
+                                        lower.match(
+                                            /\b(i am|i have|i create|i choose|done|thank you)\b/,
+                                        )
+                                    ) {
                                         strength = 'Strong';
                                         color = theme.success;
                                         icon = 'checkmark-circle';
                                     }
 
                                     return (
-                                        <View style={[styles.strengthBadge, { backgroundColor: color + '1A' }]}>
+                                        <View
+                                            style={[
+                                                styles.strengthBadge,
+                                                { backgroundColor: color + '1A' },
+                                            ]}
+                                        >
                                             <Ionicons name={icon as any} size={16} color={color} />
-                                            <Text style={[styles.strengthText, { color }]}>{strength}</Text>
+                                            <Text style={[styles.strengthText, { color }]}>
+                                                {strength}
+                                            </Text>
                                         </View>
                                     );
                                 })()}
@@ -253,13 +301,23 @@ export default function AffirmationStudio() {
 
                         <Text style={styles.label}>Category</Text>
                         <View style={styles.categorySelect}>
-                            {['Money', 'Health', 'Confidence', 'Love', 'Custom'].map(cat => (
+                            {['Money', 'Health', 'Confidence', 'Love', 'Custom'].map((cat) => (
                                 <TouchableOpacity
                                     key={cat}
-                                    style={[styles.selectPill, newCategory === cat && styles.activeSelectPill]}
+                                    style={[
+                                        styles.selectPill,
+                                        newCategory === cat && styles.activeSelectPill,
+                                    ]}
                                     onPress={() => setNewCategory(cat)}
                                 >
-                                    <Text style={[styles.selectText, newCategory === cat && styles.activeSelectText]}>{cat}</Text>
+                                    <Text
+                                        style={[
+                                            styles.selectText,
+                                            newCategory === cat && styles.activeSelectText,
+                                        ]}
+                                    >
+                                        {cat}
+                                    </Text>
                                 </TouchableOpacity>
                             ))}
                         </View>
@@ -270,14 +328,19 @@ export default function AffirmationStudio() {
                             style={[styles.recordButton, isRecording && styles.recordingButton]}
                             onPress={isRecording ? stopRecording : startRecording}
                         >
-                            <Ionicons name={isRecording ? "stop" : "mic"} size={24} color="#FFF" />
+                            <Ionicons name={isRecording ? 'stop' : 'mic'} size={24} color="#FFF" />
                             <Text style={styles.recordButtonText}>
-                                {isRecording ? `Recording... 00:0${recordingDuration}` : "Tap to Record (Optional)"}
+                                {isRecording
+                                    ? `Recording... 00:0${recordingDuration}`
+                                    : 'Tap to Record (Optional)'}
                             </Text>
                         </TouchableOpacity>
 
                         <View style={styles.modalButtons}>
-                            <TouchableOpacity style={styles.cancelButton} onPress={() => setAddModalVisible(false)}>
+                            <TouchableOpacity
+                                style={styles.cancelButton}
+                                onPress={() => setAddModalVisible(false)}
+                            >
                                 <Text style={styles.cancelText}>Cancel</Text>
                             </TouchableOpacity>
                             <TouchableOpacity style={styles.addButton} onPress={handleAdd}>
@@ -288,254 +351,258 @@ export default function AffirmationStudio() {
                 </View>
             </Modal>
 
-            <AffirmationTutorialModal visible={showTutorial} onClose={() => setShowTutorial(false)} />
+            <AffirmationTutorialModal
+                visible={showTutorial}
+                onClose={() => setShowTutorial(false)}
+            />
         </SafeAreaView>
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: theme.textSecondary + '0D',
-    },
-    backButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    helpButton: { padding: 8 },
-    categoriesContainer: {
-        paddingVertical: 15,
-    },
-    categoriesScroll: {
-        paddingHorizontal: 20,
-    },
-    categoryPill: {
-        paddingHorizontal: 20,
-        paddingVertical: 8,
-        borderRadius: 20,
-        backgroundColor: theme.surface,
-        marginRight: 10,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-    },
-    activeCategoryPill: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    categoryText: {
-        color: theme.textSecondary,
-        fontWeight: '600',
-    },
-    activeCategoryText: {
-        color: theme.background,
-    },
-    listContent: {
-        padding: 20,
-        paddingBottom: 100,
-    },
-    card: {
-        backgroundColor: theme.surface,
-        borderRadius: 16,
-        padding: 20,
-        marginBottom: 16,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        shadowColor: theme.text,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 4,
-        elevation: 2,
-    },
-    cardContent: {
-        flex: 1,
-        marginRight: 10,
-    },
-    categoryTag: {
-        color: theme.primary,
-        fontSize: 12,
-        fontWeight: 'bold',
-        marginBottom: 4,
-        textTransform: 'uppercase',
-    },
-    affirmationText: {
-        color: theme.text,
-        fontSize: 16,
-        lineHeight: 24,
-        fontStyle: 'italic',
-    },
-    cardActions: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
-    },
-    playButton: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: theme.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    actionIcon: {
-        padding: 4,
-    },
-    emptyContainer: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 50,
-    },
-    emptyText: {
-        color: theme.textSecondary,
-        fontSize: 18,
-        fontWeight: 'bold',
-    },
-    emptySubtext: {
-        color: theme.textSecondary,
-        marginTop: 8,
-    },
-    fab: {
-        position: 'absolute',
-        bottom: 30,
-        right: 30,
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        backgroundColor: theme.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: theme.primary,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 10,
-    },
-    // Modal
-    modalOverlay: {
-        flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.5)',
-        justifyContent: 'center',
-        padding: 20,
-    },
-    addContent: {
-        backgroundColor: theme.surface,
-        borderRadius: 20,
-        padding: 20,
-    },
-    modalTitle: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-        marginBottom: 20,
-        textAlign: 'center',
-    },
-    label: {
-        color: theme.textSecondary,
-        marginBottom: 8,
-        fontWeight: 'bold',
-        marginTop: 10,
-    },
-    input: {
-        backgroundColor: theme.background,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-        borderRadius: 10,
-        padding: 12,
-        color: theme.text,
-        maxHeight: 100,
-    },
-    categorySelect: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        gap: 8,
-    },
-    selectPill: {
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        borderRadius: 16,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-    },
-    activeSelectPill: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    selectText: {
-        color: theme.textSecondary,
-        fontSize: 12,
-    },
-    activeSelectText: {
-        color: theme.background,
-    },
-    recordButton: {
-        backgroundColor: theme.error,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 15,
-        borderRadius: 12,
-        marginTop: 10,
-    },
-    recordingButton: {
-        backgroundColor: theme.error + 'CC', // dim
-    },
-    recordButtonText: {
-        color: '#FFF',
-        fontWeight: 'bold',
-        marginLeft: 10,
-    },
-    modalButtons: {
-        flexDirection: 'row',
-        marginTop: 20,
-    },
-    cancelButton: {
-        flex: 1,
-        padding: 15,
-        alignItems: 'center',
-    },
-    addButton: {
-        flex: 1,
-        backgroundColor: theme.primary,
-        padding: 15,
-        borderRadius: 12,
-        alignItems: 'center',
-    },
-    addText: {
-        color: theme.background,
-        fontWeight: 'bold',
-    },
-    cancelText: {
-        color: theme.textSecondary,
-        fontWeight: 'bold',
-    },
-    strengthContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginTop: -10,
-        marginBottom: 15,
-        justifyContent: 'flex-end',
-    },
-    strengthBadge: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 12,
-        gap: 4,
-    },
-    strengthText: {
-        fontSize: 12,
-        fontWeight: 'bold',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+            borderBottomWidth: 1,
+            borderBottomColor: theme.textSecondary + '0D',
+        },
+        backButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        helpButton: { padding: 8 },
+        categoriesContainer: {
+            paddingVertical: 15,
+        },
+        categoriesScroll: {
+            paddingHorizontal: 20,
+        },
+        categoryPill: {
+            paddingHorizontal: 20,
+            paddingVertical: 8,
+            borderRadius: 20,
+            backgroundColor: theme.surface,
+            marginRight: 10,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+        },
+        activeCategoryPill: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        categoryText: {
+            color: theme.textSecondary,
+            fontWeight: '600',
+        },
+        activeCategoryText: {
+            color: theme.background,
+        },
+        listContent: {
+            padding: 20,
+            paddingBottom: 100,
+        },
+        card: {
+            backgroundColor: theme.surface,
+            borderRadius: 16,
+            padding: 20,
+            marginBottom: 16,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            shadowColor: theme.text,
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.05,
+            shadowRadius: 4,
+            elevation: 2,
+        },
+        cardContent: {
+            flex: 1,
+            marginRight: 10,
+        },
+        categoryTag: {
+            color: theme.primary,
+            fontSize: 12,
+            fontWeight: 'bold',
+            marginBottom: 4,
+            textTransform: 'uppercase',
+        },
+        affirmationText: {
+            color: theme.text,
+            fontSize: 16,
+            lineHeight: 24,
+            fontStyle: 'italic',
+        },
+        cardActions: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
+        },
+        playButton: {
+            width: 36,
+            height: 36,
+            borderRadius: 18,
+            backgroundColor: theme.primary,
+            justifyContent: 'center',
+            alignItems: 'center',
+        },
+        actionIcon: {
+            padding: 4,
+        },
+        emptyContainer: {
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginTop: 50,
+        },
+        emptyText: {
+            color: theme.textSecondary,
+            fontSize: 18,
+            fontWeight: 'bold',
+        },
+        emptySubtext: {
+            color: theme.textSecondary,
+            marginTop: 8,
+        },
+        fab: {
+            position: 'absolute',
+            bottom: 30,
+            right: 30,
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            backgroundColor: theme.primary,
+            justifyContent: 'center',
+            alignItems: 'center',
+            shadowColor: theme.primary,
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.3,
+            shadowRadius: 8,
+            elevation: 10,
+        },
+        // Modal
+        modalOverlay: {
+            flex: 1,
+            backgroundColor: 'rgba(0,0,0,0.5)',
+            justifyContent: 'center',
+            padding: 20,
+        },
+        addContent: {
+            backgroundColor: theme.surface,
+            borderRadius: 20,
+            padding: 20,
+        },
+        modalTitle: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+            marginBottom: 20,
+            textAlign: 'center',
+        },
+        label: {
+            color: theme.textSecondary,
+            marginBottom: 8,
+            fontWeight: 'bold',
+            marginTop: 10,
+        },
+        input: {
+            backgroundColor: theme.background,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+            borderRadius: 10,
+            padding: 12,
+            color: theme.text,
+            maxHeight: 100,
+        },
+        categorySelect: {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 8,
+        },
+        selectPill: {
+            paddingHorizontal: 12,
+            paddingVertical: 6,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+        },
+        activeSelectPill: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        selectText: {
+            color: theme.textSecondary,
+            fontSize: 12,
+        },
+        activeSelectText: {
+            color: theme.background,
+        },
+        recordButton: {
+            backgroundColor: theme.error,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 15,
+            borderRadius: 12,
+            marginTop: 10,
+        },
+        recordingButton: {
+            backgroundColor: theme.error + 'CC', // dim
+        },
+        recordButtonText: {
+            color: '#FFF',
+            fontWeight: 'bold',
+            marginLeft: 10,
+        },
+        modalButtons: {
+            flexDirection: 'row',
+            marginTop: 20,
+        },
+        cancelButton: {
+            flex: 1,
+            padding: 15,
+            alignItems: 'center',
+        },
+        addButton: {
+            flex: 1,
+            backgroundColor: theme.primary,
+            padding: 15,
+            borderRadius: 12,
+            alignItems: 'center',
+        },
+        addText: {
+            color: theme.background,
+            fontWeight: 'bold',
+        },
+        cancelText: {
+            color: theme.textSecondary,
+            fontWeight: 'bold',
+        },
+        strengthContainer: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginTop: -10,
+            marginBottom: 15,
+            justifyContent: 'flex-end',
+        },
+        strengthBadge: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 8,
+            paddingVertical: 4,
+            borderRadius: 12,
+            gap: 4,
+        },
+        strengthText: {
+            fontSize: 12,
+            fontWeight: 'bold',
+        },
+    });

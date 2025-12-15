@@ -1,8 +1,21 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, FlatList, Keyboard, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+
+import {
+    Alert,
+    FlatList,
+    Keyboard,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+
+import { Stack, useRouter } from 'expo-router';
+
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import JournalTutorialModal from '../../components/JournalTutorialModal';
 import { useTheme } from '../../hooks/useTheme';
 import { Database } from '../../services/Database';
@@ -42,36 +55,42 @@ export default function JournalScreen() {
 
     const handleSave = async () => {
         if (!inputText.trim()) {
-            Alert.alert("Empty Entry", "Please write something first.");
+            Alert.alert('Empty Entry', 'Please write something first.');
             return;
         }
 
         try {
             await Database.addJournalEntry({
                 type: activeTab,
-                content: inputText.trim()
+                content: inputText.trim(),
             });
             setInputText('');
             Keyboard.dismiss();
             loadEntries(); // Refresh list
-            Alert.alert("Saved", "Your journal entry is safe. ✨");
+            Alert.alert('Saved', 'Your journal entry is safe. ✨');
         } catch (e) {
             console.error(e);
-            Alert.alert("Error", "Could not save entry.");
+            Alert.alert('Error', 'Could not save entry.');
         }
     };
 
     const getPlaceholder = () => {
         switch (activeTab) {
-            case 'gratitude': return "I am grateful for...";
-            case 'scripting': return "It is Dec 2026 and I am...";
-            case 'free': return "What's on your mind?";
+            case 'gratitude':
+                return 'I am grateful for...';
+            case 'scripting':
+                return 'It is Dec 2026 and I am...';
+            case 'free':
+                return "What's on your mind?";
         }
     };
 
     const renderEntry = ({ item }: { item: JournalEntry }) => (
         <View style={styles.entryCard}>
-            <Text style={styles.entryDate}>{new Date(item.date).toLocaleDateString()} • {new Date(item.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
+            <Text style={styles.entryDate}>
+                {new Date(item.date).toLocaleDateString()} •{' '}
+                {new Date(item.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </Text>
             <Text style={styles.entryContent}>{item.content}</Text>
         </View>
     );
@@ -135,7 +154,9 @@ export default function JournalScreen() {
                     contentContainerStyle={styles.listContent}
                     showsVerticalScrollIndicator={false}
                     ListEmptyComponent={
-                        !loading ? <Text style={styles.emptyText}>No entries yet. Start writing!</Text> : null
+                        !loading ? (
+                            <Text style={styles.emptyText}>No entries yet. Start writing!</Text>
+                        ) : null
                     }
                 />
             </View>
@@ -149,112 +170,113 @@ export default function JournalScreen() {
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: theme.background,
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 20,
-        paddingVertical: 15,
-    },
-    helpButton: { padding: 8 },
-    title: {
-        color: theme.text,
-        fontSize: 20,
-        fontWeight: 'bold',
-    },
-    tabsContainer: {
-        flexDirection: 'row',
-        paddingHorizontal: 20,
-        marginBottom: 20,
-    },
-    tab: {
-        marginRight: 15,
-        paddingVertical: 8,
-        paddingHorizontal: 16,
-        borderRadius: 20,
-        backgroundColor: theme.surfaceColor || theme.background,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '33',
-    },
-    activeTab: {
-        backgroundColor: theme.primary,
-        borderColor: theme.primary,
-    },
-    tabText: {
-        color: theme.textSecondary,
-        fontWeight: '600',
-    },
-    activeTabText: {
-        color: theme.background,
-    },
-    contentContainer: {
-        flex: 1,
-        paddingHorizontal: 20,
-    },
-    inputCard: {
-        backgroundColor: theme.surface,
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 20,
-        borderWidth: 1,
-        borderColor: theme.textSecondary + '1A',
-    },
-    input: {
-        color: theme.text,
-        fontSize: 16,
-        minHeight: 120,
-        marginBottom: 10,
-    },
-    inputFooter: {
-        alignItems: 'flex-end',
-    },
-    saveButton: {
-        backgroundColor: theme.primary,
-        paddingHorizontal: 20,
-        paddingVertical: 10,
-        borderRadius: 20,
-    },
-    saveButtonText: {
-        color: theme.background,
-        fontWeight: 'bold',
-    },
-    historyTitle: {
-        color: theme.textSecondary,
-        fontSize: 14,
-        fontWeight: 'bold',
-        marginBottom: 10,
-        textTransform: 'uppercase',
-    },
-    listContent: {
-        paddingBottom: 20,
-    },
-    entryCard: {
-        backgroundColor: theme.surface,
-        padding: 16,
-        borderRadius: 12,
-        marginBottom: 12,
-        borderLeftWidth: 3,
-        borderLeftColor: theme.primary + '80',
-    },
-    entryDate: {
-        color: theme.textSecondary,
-        fontSize: 12,
-        marginBottom: 6,
-    },
-    entryContent: {
-        color: theme.text,
-        fontSize: 15,
-        lineHeight: 22,
-    },
-    emptyText: {
-        color: theme.textSecondary,
-        fontStyle: 'italic',
-        textAlign: 'center',
-        marginTop: 20,
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        container: {
+            flex: 1,
+            backgroundColor: theme.background,
+        },
+        header: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            paddingVertical: 15,
+        },
+        helpButton: { padding: 8 },
+        title: {
+            color: theme.text,
+            fontSize: 20,
+            fontWeight: 'bold',
+        },
+        tabsContainer: {
+            flexDirection: 'row',
+            paddingHorizontal: 20,
+            marginBottom: 20,
+        },
+        tab: {
+            marginRight: 15,
+            paddingVertical: 8,
+            paddingHorizontal: 16,
+            borderRadius: 20,
+            backgroundColor: theme.surfaceColor || theme.background,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '33',
+        },
+        activeTab: {
+            backgroundColor: theme.primary,
+            borderColor: theme.primary,
+        },
+        tabText: {
+            color: theme.textSecondary,
+            fontWeight: '600',
+        },
+        activeTabText: {
+            color: theme.background,
+        },
+        contentContainer: {
+            flex: 1,
+            paddingHorizontal: 20,
+        },
+        inputCard: {
+            backgroundColor: theme.surface,
+            borderRadius: 16,
+            padding: 16,
+            marginBottom: 20,
+            borderWidth: 1,
+            borderColor: theme.textSecondary + '1A',
+        },
+        input: {
+            color: theme.text,
+            fontSize: 16,
+            minHeight: 120,
+            marginBottom: 10,
+        },
+        inputFooter: {
+            alignItems: 'flex-end',
+        },
+        saveButton: {
+            backgroundColor: theme.primary,
+            paddingHorizontal: 20,
+            paddingVertical: 10,
+            borderRadius: 20,
+        },
+        saveButtonText: {
+            color: theme.background,
+            fontWeight: 'bold',
+        },
+        historyTitle: {
+            color: theme.textSecondary,
+            fontSize: 14,
+            fontWeight: 'bold',
+            marginBottom: 10,
+            textTransform: 'uppercase',
+        },
+        listContent: {
+            paddingBottom: 20,
+        },
+        entryCard: {
+            backgroundColor: theme.surface,
+            padding: 16,
+            borderRadius: 12,
+            marginBottom: 12,
+            borderLeftWidth: 3,
+            borderLeftColor: theme.primary + '80',
+        },
+        entryDate: {
+            color: theme.textSecondary,
+            fontSize: 12,
+            marginBottom: 6,
+        },
+        entryContent: {
+            color: theme.text,
+            fontSize: 15,
+            lineHeight: 22,
+        },
+        emptyText: {
+            color: theme.textSecondary,
+            fontStyle: 'italic',
+            textAlign: 'center',
+            marginTop: 20,
+        },
+    });

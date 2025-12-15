@@ -1,5 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Ionicons } from '@expo/vector-icons';
+
 import { useTheme } from '../hooks/useTheme';
 
 type JournalMode = 'gratitude' | 'scripting' | 'free';
@@ -10,7 +12,11 @@ type JournalTutorialModalProps = {
     mode: JournalMode;
 };
 
-export default function JournalTutorialModal({ visible, onClose, mode }: JournalTutorialModalProps) {
+export default function JournalTutorialModal({
+    visible,
+    onClose,
+    mode,
+}: JournalTutorialModalProps) {
     const theme = useTheme();
     const styles = getStyles(theme);
 
@@ -28,10 +34,13 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
                         <View style={[styles.card, styles.positiveCard]}>
                             <View style={styles.cardHeader}>
                                 <Ionicons name="checkmark-circle" size={24} color={theme.success} />
-                                <Text style={[styles.cardTitle, { color: theme.success }]}>🟢 High Vibration</Text>
+                                <Text style={[styles.cardTitle, { color: theme.success }]}>
+                                    🟢 High Vibration
+                                </Text>
                             </View>
                             <Text style={styles.exampleText}>
-                                “I’m grateful for my supportive family, my health, and the opportunities coming to me.”
+                                “I’m grateful for my supportive family, my health, and the
+                                opportunities coming to me.”
                             </Text>
                         </View>
 
@@ -39,12 +48,16 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
                         <View style={[styles.card, styles.negativeCard]}>
                             <View style={styles.cardHeader}>
                                 <Ionicons name="close-circle" size={24} color={theme.error} />
-                                <Text style={[styles.cardTitle, { color: theme.error }]}>🔴 Low Vibration</Text>
+                                <Text style={[styles.cardTitle, { color: theme.error }]}>
+                                    🔴 Low Vibration
+                                </Text>
                             </View>
                             <Text style={styles.exampleText}>
                                 “I’m grateful but nothing good happens.”
                             </Text>
-                            <Text style={styles.reasonText}>Reason: Cancels out gratitude with complaint.</Text>
+                            <Text style={styles.reasonText}>
+                                Reason: Cancels out gratitude with complaint.
+                            </Text>
                         </View>
                     </>
                 );
@@ -61,10 +74,13 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
                         <View style={[styles.card, styles.positiveCard]}>
                             <View style={styles.cardHeader}>
                                 <Ionicons name="checkmark-circle" size={24} color={theme.success} />
-                                <Text style={[styles.cardTitle, { color: theme.success }]}>🟢 Good Scripting</Text>
+                                <Text style={[styles.cardTitle, { color: theme.success }]}>
+                                    🟢 Good Scripting
+                                </Text>
                             </View>
                             <Text style={styles.exampleText}>
-                                “I woke up in my beautiful home and checked 3 new client offers. I feel so calm and abundant.”
+                                “I woke up in my beautiful home and checked 3 new client offers. I
+                                feel so calm and abundant.”
                             </Text>
                         </View>
 
@@ -72,12 +88,16 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
                         <View style={[styles.card, styles.negativeCard]}>
                             <View style={styles.cardHeader}>
                                 <Ionicons name="close-circle" size={24} color={theme.error} />
-                                <Text style={[styles.cardTitle, { color: theme.error }]}>🔴 Bad Scripting</Text>
+                                <Text style={[styles.cardTitle, { color: theme.error }]}>
+                                    🔴 Bad Scripting
+                                </Text>
                             </View>
                             <Text style={styles.exampleText}>
                                 “I hope one day things change for me.”
                             </Text>
-                            <Text style={styles.reasonText}>Reason: Hope implies lack. "One day" pushes it away.</Text>
+                            <Text style={styles.reasonText}>
+                                Reason: Hope implies lack. "One day" pushes it away.
+                            </Text>
                         </View>
                     </>
                 );
@@ -93,10 +113,14 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
                         <View style={[styles.card, styles.positiveCard]}>
                             <View style={styles.cardHeader}>
                                 <Ionicons name="bulb" size={24} color={theme.primary} />
-                                <Text style={[styles.cardTitle, { color: theme.primary }]}>Prompts</Text>
+                                <Text style={[styles.cardTitle, { color: theme.primary }]}>
+                                    Prompts
+                                </Text>
                             </View>
                             <Text style={styles.exampleText}>• What went well today?</Text>
-                            <Text style={styles.exampleText}>• What energy do I want to bring tomorrow?</Text>
+                            <Text style={styles.exampleText}>
+                                • What energy do I want to bring tomorrow?
+                            </Text>
                             <Text style={styles.exampleText}>• What am I ready to release?</Text>
                         </View>
                     </>
@@ -125,76 +149,77 @@ export default function JournalTutorialModal({ visible, onClose, mode }: Journal
     );
 }
 
-const getStyles = (theme: any) => StyleSheet.create({
-    modalOverlay: {
-        flex: 1,
-        backgroundColor: theme.overlay,
-        justifyContent: 'flex-end',
-    },
-    modalContent: {
-        backgroundColor: theme.surface,
-        borderTopLeftRadius: 24,
-        borderTopRightRadius: 24,
-        height: '70%',
-        padding: 20,
-    },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        alignItems: 'center',
-        marginBottom: 10,
-    },
-    title: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: theme.text,
-        marginBottom: 10,
-    },
-    closeButton: {
-        padding: 5,
-        backgroundColor: theme.textSecondary + '1A',
-        borderRadius: 20,
-    },
-    intro: {
-        color: theme.textSecondary,
-        marginBottom: 20,
-        fontSize: 15,
-        lineHeight: 22,
-    },
-    card: {
-        padding: 16,
-        borderRadius: 16,
-        marginBottom: 16,
-        borderWidth: 1,
-    },
-    positiveCard: {
-        backgroundColor: theme.success + '0D',
-        borderColor: theme.success + '33',
-    },
-    negativeCard: {
-        backgroundColor: theme.error + '0D',
-        borderColor: theme.error + '33',
-    },
-    cardHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 8,
-    },
-    cardTitle: {
-        fontWeight: 'bold',
-        fontSize: 16,
-        marginLeft: 8,
-    },
-    exampleText: {
-        color: theme.text,
-        fontSize: 16,
-        fontStyle: 'italic',
-        lineHeight: 24,
-        marginBottom: 8,
-    },
-    reasonText: {
-        color: theme.textSecondary,
-        fontSize: 14,
-        fontStyle: 'italic',
-    }
-});
+const getStyles = (theme: any) =>
+    StyleSheet.create({
+        modalOverlay: {
+            flex: 1,
+            backgroundColor: theme.overlay,
+            justifyContent: 'flex-end',
+        },
+        modalContent: {
+            backgroundColor: theme.surface,
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            height: '70%',
+            padding: 20,
+        },
+        header: {
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            marginBottom: 10,
+        },
+        title: {
+            fontSize: 22,
+            fontWeight: 'bold',
+            color: theme.text,
+            marginBottom: 10,
+        },
+        closeButton: {
+            padding: 5,
+            backgroundColor: theme.textSecondary + '1A',
+            borderRadius: 20,
+        },
+        intro: {
+            color: theme.textSecondary,
+            marginBottom: 20,
+            fontSize: 15,
+            lineHeight: 22,
+        },
+        card: {
+            padding: 16,
+            borderRadius: 16,
+            marginBottom: 16,
+            borderWidth: 1,
+        },
+        positiveCard: {
+            backgroundColor: theme.success + '0D',
+            borderColor: theme.success + '33',
+        },
+        negativeCard: {
+            backgroundColor: theme.error + '0D',
+            borderColor: theme.error + '33',
+        },
+        cardHeader: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 8,
+        },
+        cardTitle: {
+            fontWeight: 'bold',
+            fontSize: 16,
+            marginLeft: 8,
+        },
+        exampleText: {
+            color: theme.text,
+            fontSize: 16,
+            fontStyle: 'italic',
+            lineHeight: 24,
+            marginBottom: 8,
+        },
+        reasonText: {
+            color: theme.textSecondary,
+            fontSize: 14,
+            fontStyle: 'italic',
+        },
+    });
