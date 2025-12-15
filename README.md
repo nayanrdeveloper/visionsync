@@ -1,50 +1,109 @@
-# Welcome to your Expo app 👋
+# VisionSync (Manifestation & Goal Tracking App)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+![VisionSync Banner](assets/images/splash-icon.png)
 
-## Get started
+**VisionSync** is a powerful React Native application designed to help users manifest their dreams, track goals, and align their vibration with their desires. It combines practical goal setting with metaphysical principles (FTBA - Feel, Think, Believe, Act) and proven manifestation techniques.
 
-1. Install dependencies
+## 🌟 Key Features & Use Cases
 
-   ```bash
-   npm install
-   ```
+### 1. 🎯 Goal Management
+*   **Create Goals**: Define your goals with "Why", "Specifics", and "Deadlines".
+*   **Goal Vision Board**: Upload images specific to each goal to visualize success.
+*   **Inspired Actions**: Break down goals into small, actionable steps.
+*   **Scripting**: Write detailed narratives of your goal as if it has already happened.
+*   **FTBA Alignment**: Align your Emotion (Feel), Thought, Belief, and Action for each goal.
+*   **Metrics**: Track progress via milestones and confidence levels.
 
-2. Start the app
+### 2. ⚡ FTBA Daily Alignment
+*   **Vibration Tuning**: A daily check-in tool to log what you currently Feel, Think, Believe, and Act.
+*   **Vibration Score**: Get a calculated vibration score based on your inputs.
+*   **History**: Track your vibrational trend over time (Heatmap coming soon).
 
-   ```bash
-   npx expo start
-   ```
+### 3. ✍️ Journaling & Scripting
+*   **Gratitude Journal**: Log daily wins and things you are grateful for.
+*   **Scripting**: Free-form writing to "script" your future reality.
+*   **Free Write**: General journaling.
 
-In the output, you'll find options to open the app in a
+### 4. 🧘 Manifestation Practices
+*   **55x5 Method**: Write an affirmation 55 times for 5 days.
+*   **369 Method**: Write affirmations 3 times in morning, 6 in afternoon, 9 in evening.
+*   **Focus Wheel**: Shift negative thoughts to positive ones through a 12-step wheel process.
+*   **Magic Check**: Create digital "checks" from the Universe to manifest abundance.
+*   **Release & Let Go**: A tool to type out negative emotions and visually "burn" or release them.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 5. 🌙 Moon Phase & Rituals
+*   **Live Moon Phase**: See the current moon phase (New, Waxing, Full, Waning).
+*   **Rituals**: Get specific ritual suggestions based on the moon phase (e.g., "Set Intentions" for New Moon, "Release" for Full Moon).
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 6. 🎧 Audio Lab
+*   **Record Affirmations**: Record your own voice speaking your affirmations.
+*   **Listen**: Play them back to reprogram your subconscious mind.
 
-## Get a fresh project
+### 7. ⏱️ 17-Second Timer
+*   **Abraham Hicks Method**: A focus timer to hold a pure thought for 17 seconds (and multiples like 68 seconds) to gain momentum.
 
-When you're ready, run:
+## 📱 Use Cases
 
-```bash
-npm run reset-project
+*   **For the Career Driven**: Use the **Goal** feature to map out your promotion. Use **Inspired Actions** to track daily tasks and **Confidence Widget** to boost self-belief.
+*   **For the Spiritual Seeker**: Use **FTBA** to align your chakras/energy. Use **Moon Phase** to time your rituals. Use **Release** to let go of old baggage.
+*   **For the Financial Manifester**: Use **Magic Check** to visualize income. Use **Scripting** to write about your financial freedom.
+*   **For Anxiety Relief**: Use **Focus Wheel** to pivot from anxiety to relief. Use **Audio Lab** to listen to calming self-recorded messages.
+
+## 🛠️ Tech Stack & Architecture
+
+This project is built with **React Native** and **Expo**.
+
+### Core Libraries
+*   **Framework**: [React Native](https://reactnative.dev/) / [Expo SDK 52](https://expo.dev/)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
+*   **Routing**: [Expo Router](https://docs.expo.dev/router/introduction/) (File-based routing)
+*   **Database**: [Expo SQLite](https://docs.expo.dev/versions/latest/sdk/sqlite/) (Local offline-first database)
+*   **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+*   **Gestures**: [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/)
+*   **Media**: [Expo Image Picker](https://docs.expo.dev/versions/latest/sdk/imagepicker/), [Expo AV](https://docs.expo.dev/versions/latest/sdk/av/)
+*   **Icons**: [@expo/vector-icons](https://icons.expo.fyi/)
+
+### 📂 Folder Structure
+
+```
+VisionSync/
+├── app/                    # Expo Router pages (screens)
+│   ├── (tabs)/             # Main tab navigation (Home, Journal, Practices, etc.)
+│   ├── goals/              # Goal Detail & Creation screens
+│   ├── ftba/               # FTBA Logging & History
+│   ├── audio/              # Audio Lab
+│   └── ... (features)
+├── components/             # Reusable UI Components
+│   ├── DailyQuote.tsx      # Fetches/displays daily inspiration
+│   ├── MoonPhaseWidget.tsx # Moon logic & UI
+│   └── *TutorialModal.tsx  # In-app guides for every feature
+├── services/
+│   └── Database.ts         # SQLite Singleton & Methods (CRUD)
+├── constants/
+│   └── Colors.ts           # Theme colors (Primary: Violet/Gold)
+├── assets/                 # Images & Fonts
+└── hooks/                  # Custom hooks (e.g., useTheme)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🚀 Getting Started
 
-## Learn more
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+2.  **Start the App**:
+    ```bash
+    npx expo start
+    ```
+3.  **Run on Device**: Use the **Expo Go** app to scan the QR code.
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📸 Screenshots
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Home & Goals | FTBA Alignment | Practices |
+|:---:|:---:|:---:|
+| ![Home](assets/images/icon.png) | ![FTBA](assets/images/splash-icon.png) | ![Practices](assets/images/favicon.png) |
+| *Dashboard with Moon Phase* | *Vibration Tuning* | *369, Focus Wheel, Magic Check* |
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Built with ❤️ and ⚡ High Vibration.
